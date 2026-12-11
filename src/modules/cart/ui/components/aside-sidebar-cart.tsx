@@ -7,6 +7,7 @@ import ButtonSecondary from '@/shared/Button/ButtonSecondary'
 import { useTRPC } from '@/trpc/client'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { CartProduct } from './cart-product'
 
@@ -15,6 +16,7 @@ interface Props {
 }
 
 const AsideSidebarCart = ({ className = '' }: Props) => {
+  const t = useTranslations('CartSidebar')
   const { close } = useAside()
   const trpc = useTRPC()
   const queryClient = useQueryClient()
@@ -43,10 +45,10 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
       <Aside openFrom="right" type="cart" heading="Shopping Cart">
         <div className={clsx('flex h-full flex-col', className)}>
           <div className="z-10 mt-20 flex flex-col items-center rounded-sm p-4 text-center">
-            <p>Please login to see your cart.</p>
+            <p>{t('unauthenticated.message')}</p>
             <Link className="pt-2 text-sm text-blue-300 underline" href={'/login'}>
               {' '}
-              Login{' '}
+              {t('unauthenticated.loginButton')}{' '}
             </Link>
           </div>
         </div>
@@ -58,10 +60,10 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
       <Aside openFrom="right" type="cart" heading="Shopping Cart">
         <div className={clsx('flex h-full flex-col', className)}>
           <div className="z-10 mt-20 flex flex-col items-center rounded-sm p-4 text-center">
-            <p>Your cart is empty.</p>
+            <p>{t('empty.message')}</p>
             <Link className="pt-2 text-sm text-blue-300 underline" href={'/collections/all'} onClick={close}>
               {' '}
-              Continue Shopping{' '}
+              {t('actions.continueShopping')}{' '}
             </Link>
           </div>
         </div>
@@ -71,7 +73,7 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
   }
 
   return (
-    <Aside openFrom="right" type="cart" heading="Shopping Cart">
+    <Aside openFrom="right" type="cart" heading={t('title')}>
       <div className={clsx('flex h-full flex-col', className)}>
         {/* CONTENT */}
 
@@ -91,25 +93,24 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
           className="mt-auto grid shrink-0 gap-4 border-t border-neutral-900/10 py-6 dark:border-neutral-100/10"
         >
           <h2 id="summary-heading" className="sr-only">
-            Order summary
+            {t('orderSummary')}
           </h2>
           <div>
             <div className="flex justify-between text-base font-medium text-gray-900 dark:text-neutral-100">
-              <p className="font-medium">Subtotal</p>
+              <p className="font-medium">{t('subtotal')}</p>
               <p className="font-medium">MAD {cart?.subtotal}</p>
             </div>
-            <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">
-              Shipping and taxes calculated at checkout.
-            </p>
+            <p className="mt-0.5 text-sm text-neutral-500 dark:text-neutral-400">{t('shippingNote')}</p>
             <div className="mt-5 grid grid-cols-2 gap-2">
-              <ButtonSecondary href={'/cart'}>View cart</ButtonSecondary>
-              <ButtonPrimary href={'/checkout'}>Check out</ButtonPrimary>
+              <ButtonSecondary href={'/cart'}>{t('actions.viewCart')}</ButtonSecondary>
+              <ButtonPrimary href={'/checkout'}>{t('actions.checkout')}</ButtonPrimary>
             </div>
             <div className="mt-6 flex justify-center text-center text-sm text-neutral-500 dark:text-neutral-400">
               <p className="text-xs">
-                or{' '}
+                {t('or')}{' '}
                 <Link href={'/collections/all'} className="text-xs font-medium uppercase" onClick={close}>
-                  Continue Shopping<span aria-hidden="true"> →</span>
+                  {t('actions.continueShopping')}
+                  <span aria-hidden="true"> →</span>
                 </Link>
               </p>
             </div>

@@ -5,6 +5,7 @@ import {
   PaginationPage,
   PaginationPrevious,
 } from '@/shared/Pagination/Pagination'
+import { useTranslations } from 'next-intl'
 
 interface PaginationProps {
   currentPage: number
@@ -13,6 +14,8 @@ interface PaginationProps {
 }
 
 const PaginationComponent = ({ currentPage, totalPages, searchParams = {} }: PaginationProps) => {
+  const t = useTranslations('Global')
+
   if (totalPages <= 1) return null
 
   const createHref = (page: number) => {
@@ -42,7 +45,9 @@ const PaginationComponent = ({ currentPage, totalPages, searchParams = {} }: Pag
 
   return (
     <Pagination className="mx-auto">
-      <PaginationPrevious href={currentPage > 1 ? createHref(currentPage - 1) : undefined} />
+      <PaginationPrevious href={currentPage > 1 ? createHref(currentPage - 1) : undefined}>
+        {t('previous')}
+      </PaginationPrevious>
 
       <PaginationList>
         {pages.map((page, index) =>
@@ -58,7 +63,9 @@ const PaginationComponent = ({ currentPage, totalPages, searchParams = {} }: Pag
         )}
       </PaginationList>
 
-      <PaginationNext href={currentPage < totalPages ? createHref(currentPage + 1) : undefined} />
+      <PaginationNext href={currentPage < totalPages ? createHref(currentPage + 1) : undefined}>
+        {t('next')}
+      </PaginationNext>
     </Pagination>
   )
 }

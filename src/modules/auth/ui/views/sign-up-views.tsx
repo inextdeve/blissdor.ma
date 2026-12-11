@@ -7,6 +7,7 @@ import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { AlertInline } from '@/shared/inline-alert'
 import { Input } from '@/shared/input'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
@@ -32,6 +33,7 @@ const formSchema = z
 type FormValues = z.infer<typeof formSchema>
 
 export const SignUpView = () => {
+  const t = useTranslations('Auth')
   const router = useRouter()
   const [error, setError] = useState<null | string>()
   const [pending, setPending] = useState(false)
@@ -97,7 +99,7 @@ export const SignUpView = () => {
     <div>
       <div className="container mb-24 lg:mb-32">
         <h1 className="my-20 flex items-center justify-center text-3xl leading-[115%] font-semibold text-neutral-900 md:text-5xl md:leading-[115%] dark:text-neutral-100">
-          Sign up
+          {t('signUp.title')}
         </h1>
 
         <div className="mx-auto flex max-w-md flex-col gap-y-6">
@@ -108,14 +110,14 @@ export const SignUpView = () => {
             >
               <Image sizes="40px" className="size-5 shrink-0 object-cover" src={googleSvg} alt="google auth" />
               <h3 className="grow text-center text-sm font-medium text-neutral-700 sm:text-sm dark:text-neutral-300">
-                Google
+                {t('form.google')}
               </h3>
             </ButtonSecondary>
           </div>
 
           <div className="relative text-center">
             <span className="relative z-10 inline-block bg-white px-4 text-sm font-medium dark:bg-neutral-900 dark:text-neutral-400">
-              OR
+              {t('form.or')}
             </span>
             <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 border border-neutral-100 dark:border-neutral-800" />
           </div>
@@ -124,18 +126,18 @@ export const SignUpView = () => {
             <Fieldset>
               <FieldGroup className="sm:space-y-6">
                 <Field>
-                  <Label>Name</Label>
+                  <Label>{t('form.name')}</Label>
                   <Input type="text" placeholder="Ahmed sami" {...register('name')} />
                   {errors.email && <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>}
                 </Field>
                 <Field>
-                  <Label>Email</Label>
+                  <Label>{t('form.email')}</Label>
                   <Input type="email" placeholder="example@example.com" {...register('email')} />
                 </Field>
 
                 <Field>
                   <Label className="flex items-center justify-between gap-2">
-                    <span>Password</span>
+                    <span>{t('form.password')}</span>
                   </Label>
 
                   <Input type="password" {...register('confirmPassword')} />
@@ -143,7 +145,7 @@ export const SignUpView = () => {
                 </Field>
                 <Field>
                   <Label className="flex items-center justify-between gap-2">
-                    <span>Confirm Password</span>
+                    <span>{t('form.confirmPassword')}</span>
                   </Label>
 
                   <Input type="password" {...register('password')} />
@@ -153,7 +155,7 @@ export const SignUpView = () => {
                 </Field>
 
                 <ButtonPrimary className="mt-2 w-full" type="submit" disabled={pending}>
-                  {pending ? 'Signing up...' : 'Continue'}
+                  {pending ? t('signUp.signingUp') : t('form.continue')}
                 </ButtonPrimary>
               </FieldGroup>
             </Fieldset>
@@ -165,9 +167,9 @@ export const SignUpView = () => {
           </form>
 
           <span className="block text-center text-sm text-neutral-700 dark:text-neutral-300">
-            Already have an account ?{' '}
+            {t('signUp.alreadyHaveAcc')}{' '}
             <Link className="text-primary-600 underline" href="/login">
-              Sign in
+              {t('signUp.signIn')}
             </Link>
           </span>
         </div>

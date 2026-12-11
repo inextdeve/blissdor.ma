@@ -1,10 +1,12 @@
 import Prices from '@/components/Prices'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CartProductLine } from '../../types'
 
 export const CartProduct = ({ product, onRemove }: { product: CartProductLine; onRemove: () => void }) => {
   const { name, price, image, size, color, quantity, product_handle: productHandle } = product
+  const t = useTranslations('CartSidebar.cartProduct')
 
   return (
     <div className="flex py-5 last:pb-0">
@@ -51,7 +53,9 @@ export const CartProduct = ({ product, onRemove }: { product: CartProductLine; o
               className="pointer-events-none col-start-1 row-start-1 me-2 size-4 self-center justify-self-end text-neutral-500 dark:text-neutral-400"
             />
           </div> */}
-          <div className="text-xs">Quantity: {quantity}</div>
+          <div className="text-xs">
+            {t('quantity')}: {quantity}
+          </div>
 
           <div className="flex">
             <button
@@ -59,7 +63,7 @@ export const CartProduct = ({ product, onRemove }: { product: CartProductLine; o
               type="button"
               className="cursor-pointer font-medium text-primary-600 hover:text-primary-700 dark:text-primary-500 dark:hover:text-primary-400"
             >
-              Remove
+              {t('remove')}
             </button>
           </div>
         </div>

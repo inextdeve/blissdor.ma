@@ -5,6 +5,7 @@ import Avatar from '@/shared/Avatar/Avatar'
 import { Button, Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { UserCircle02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { Divider } from '../Divider'
 import { Link } from '../Link'
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const UserList = () => {
+  const t = useTranslations('Navbar.userMenu')
   const router = useRouter()
   const { data, isPending } = authClient.useSession()
 
@@ -58,7 +60,7 @@ const UserList = () => {
           <UserIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'My Account'}</p>
+          <p className="text-sm font-medium">{t('myAccount')}</p>
         </div>
       </Link>
 
@@ -72,7 +74,7 @@ const UserList = () => {
           <NotepadIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">My Orders</p>
+          <p className="text-sm font-medium">{t('myOrders')}</p>
         </div>
       </Link>
 
@@ -86,7 +88,7 @@ const UserList = () => {
           <HeartIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">Wishlist</p>
+          <p className="text-sm font-medium">{t('wishlist')}</p>
         </div>
       </Link>
 
@@ -101,7 +103,7 @@ const UserList = () => {
           <HelpIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'Help'}</p>
+          <p className="text-sm font-medium">{t('help')}</p>
         </div>
       </Link>
 
@@ -114,7 +116,7 @@ const UserList = () => {
           <LogoutIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'Log out'}</p>
+          <p className="text-sm font-medium">{t('logout')}</p>
         </div>
       </Button>
     </div>
@@ -122,6 +124,7 @@ const UserList = () => {
 }
 
 export default function AvatarDropdown({ className }: Props) {
+  const t = useTranslations('Navbar.userMenu')
   const { data } = authClient.useSession()
 
   return (
@@ -148,7 +151,7 @@ export default function AvatarDropdown({ className }: Props) {
                   <LogoutIcon />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium">{'Log in'}</p>
+                  <p className="text-sm font-medium">{t('login')}</p>
                 </div>
               </Link>
             </div>

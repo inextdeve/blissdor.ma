@@ -15,6 +15,7 @@ import {
 import { GlobeAltIcon } from '@heroicons/react/24/outline'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 import { Link } from '../Link'
 
@@ -76,12 +77,13 @@ const CurrLangDropdown: FC<Props> = ({
   currencies,
   panelClassName = 'mt-4 w-80',
 }) => {
+  const t = useTranslations('Navbar.language')
   return (
     <div className={className}>
       <Popover>
         <PopoverButton className="-m-2.5 flex items-center p-2.5 text-sm font-medium text-gray-800 focus:outline-hidden focus-visible:outline-hidden dark:text-neutral-200">
           <GlobeAltIcon className="size-[18px] opacity-80" />
-          <span className="ms-2">Language</span>
+          <span className="ms-2">{t('label')}</span>
           <ChevronDownIcon className="ms-1 size-4 group-data-open:rotate-180" aria-hidden="true" />
         </PopoverButton>
 
@@ -95,7 +97,7 @@ const CurrLangDropdown: FC<Props> = ({
         >
           <TabGroup>
             <TabList className="flex space-x-1 rounded-full bg-gray-100 p-1 dark:bg-neutral-700">
-              {['Language', 'Currency'].map((category) => (
+              {[t('label'), 'Currency'].map((category) => (
                 <Tab
                   key={category}
                   className={({ selected }) =>

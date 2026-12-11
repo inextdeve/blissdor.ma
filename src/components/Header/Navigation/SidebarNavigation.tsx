@@ -10,6 +10,7 @@ import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import { Search01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import { redirect } from 'next/navigation'
 import React from 'react'
 
@@ -18,6 +19,7 @@ interface SidebarNavigationProps {
 }
 
 const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
+  const t = useTranslations('Navbar')
   const handleClose = useClose()
 
   const _renderMenuChild = (
@@ -32,7 +34,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
               href={childMenu.href || '#'}
               className={`mt-0.5 flex rounded-lg pr-4 text-sm hover:bg-neutral-100 dark:hover:bg-neutral-800 ${itemClass}`}
             >
-              <span className={`py-2.5 ${!childMenu.children ? 'block w-full' : ''}`}>{childMenu.name}</span>
+              <span className={`py-2.5 ${!childMenu.children ? 'block w-full' : ''}`}>{t(childMenu.key!)}</span>
               {childMenu.children && (
                 <span className="flex grow items-center" onClick={(e) => e.preventDefault()}>
                   <DisclosureButton as="span" className="flex grow justify-end">
@@ -61,7 +63,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
             className={clsx(!menu.children?.length && 'flex-1', 'block py-2.5')}
             onClick={handleClose}
           >
-            {menu.name}
+            {menu.key}
           </Link>
           {menu.children?.length && (
             <div className="flex flex-1 justify-end">
@@ -90,7 +92,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
           <HugeiconsIcon icon={Search01Icon} size={24} color="currentColor" strokeWidth={1.5} />
           <input
             type="search"
-            placeholder="Type and press enter"
+            placeholder={t('searchPlaceholder')}
             className="w-full border-none bg-transparent text-sm focus:ring-0 focus:outline-hidden"
           />
         </div>
@@ -101,10 +103,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
 
   return (
     <div>
-      <span>
-        Discover handcrafted soaps made with care for every skin type. Treat yourself to natural ingredients, nourishing
-        scents, and everyday luxury.
-      </span>
+      <span>{t('sidebar.brandDescription')}</span>
 
       <div className="mt-4 flex items-center justify-between">
         <SocialsList />
@@ -115,7 +114,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
 
       {/* FOR OUR DEMO */}
       <ButtonPrimary href="/collections/all" target="_blank" rel="noopener noreferrer" className="px-8!">
-        Shop now
+        {t('sidebar.actionBtn')}
       </ButtonPrimary>
     </div>
   )

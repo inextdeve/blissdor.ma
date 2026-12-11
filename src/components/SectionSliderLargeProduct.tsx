@@ -24,7 +24,7 @@ const SectionSliderLargeProduct: FC<SectionSliderLargeProductProps> = ({
   className = '',
   products,
   heading = 'Chosen by experts',
-  headingDim = 'Featured of the week',
+  headingDim = '',
   emblaOptions = {
     slidesToScroll: 'auto',
   },

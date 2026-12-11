@@ -48,6 +48,7 @@
     "react-markdown": "^10.1.0",
     "react-swipeable": "^7.0.2",
     "react-use": "^17.6.0",
+    "resend": "^6.40.0",
     "sass": "^1.87.0",
     "tailwind-merge": "^3.6.0",
     "ws": "^8.22.0",

@@ -7,30 +7,24 @@ import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Search01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { FC, useEffect, useState } from 'react'
 import { useSwipeable } from 'react-swipeable'
 import { useInterval } from 'react-use'
 
-// DEMO DATA
-const data = [
+const HERO_SLIDES = [
   {
-    id: 1,
+    key: 'slide1',
     imageUrl: heroImage1.src,
-    heading: 'Organic handmade <br /> soap for everyone',
-    subHeading: 'In this season, find the best',
-    btnText: 'Explore shop now',
     btnHref: '/collections/all',
   },
   {
-    id: 2,
+    key: 'slide2',
     imageUrl: heroImage2.src,
-    heading: 'Organic handmade <br /> soap for everyone',
-    subHeading: 'In this season, find the best',
-    btnText: 'Explore shop now',
     btnHref: '/collections/all',
   },
-]
+] as const
 
 interface Props {
   className?: string
@@ -38,7 +32,7 @@ interface Props {
 
 let TIME_OUT: NodeJS.Timeout | null = null
 const SectionHero2: FC<Props> = ({ className = '' }) => {
-  // =================
+  const t = useTranslations('HeroSlider.slides')
 
   const [isSlided, setIsSlided] = useState(false)
   const [indexActive, setIndexActive] = useState(0)
@@ -70,7 +64,7 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
 
   const handleAutoNext = () => {
     setIndexActive((state) => {
-      if (state >= data.length - 1) {
+      if (state >= HERO_SLIDES.length - 1) {
         return 0
       }
       return state + 1
@@ -79,7 +73,7 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
 
   const handleClickNext = () => {
     setIndexActive((state) => {
-      if (state >= data.length - 1) {
+      if (state >= HERO_SLIDES.length - 1) {
         return 0
       }
       return state + 1
@@ -90,7 +84,7 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
   const handleClickPrev = () => {
     setIndexActive((state) => {
       if (state === 0) {
-        return data.length - 1
+        return HERO_SLIDES.length - 1
       }
       return state - 1
     })
@@ -107,11 +101,9 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
     }, 1000)
   }
 
-  // ===================================================
-
   const renderItem = (index: number) => {
     const isActive = indexActive === index
-    const item = data[index]
+    const slide = HERO_SLIDES[index]
 
     return (
       <div
@@ -119,35 +111,34 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
           'fade--animation relative flex flex-col gap-10 overflow-hidden py-14 pl-container sm:py-20 lg:flex-row lg:items-center',
           isActive ? 'flex' : 'hidden'
         )}
-        key={index}
+        key={slide.key}
       >
         {/* BG */}
-        {/* Old Color #5f9a74*/}
         <div className="absolute inset-0 -z-10 bg-[#5d886c]">
           <Image
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="absolute h-full w-full object-contain"
             src={backgroundLineSvg}
-            alt="hero"
+            alt="hero background"
           />
         </div>
 
         {/* DOTS */}
         <div className="absolute start-1/2 bottom-4 flex -translate-x-1/2 justify-center rtl:translate-x-1/2">
-          {data.map((_, index) => {
-            const isActive = indexActive === index
+          {HERO_SLIDES.map((s, idx) => {
+            const isDotActive = indexActive === idx
             return (
               <div
-                key={index}
+                key={s.key}
                 onClick={() => {
-                  setIndexActive(index)
+                  setIndexActive(idx)
                   handleAfterClick()
                 }}
                 className="relative cursor-pointer px-1 py-1.5"
               >
                 <div className="relative h-1 w-20 rounded-md bg-white shadow-xs">
-                  {isActive && <div className={`absolute inset-0 rounded-md bg-[#ef5958] fade--animation__dot`} />}
+                  {isDotActive && <div className={`absolute inset-0 rounded-md bg-[#ef5958] fade--animation__dot`} />}
                 </div>
               </div>
             )
@@ -155,20 +146,17 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
         </div>
 
         <div className="relative flex max-w-5xl flex-1/2 flex-col items-start fade--animation__left">
-          <span className="block text-base font-medium text-neutral-700 text-white fade--animation__subheading md:text-xl">
-            {item.subHeading}
+          <span className="block text-base font-medium tracking-wider text-white uppercase fade--animation__subheading md:text-xl">
+            {t(`${slide.key}.subHeading`)}
           </span>
-          <h2
-            className="mt-5 text-4xl font-semibold text-neutral-900 text-white fade--animation__heading sm:mt-6 md:text-5xl xl:text-6xl xl:leading-[1.2] 2xl:text-7xl"
-            dangerouslySetInnerHTML={{ __html: item.heading }}
-          />
+          <h2 className="mt-5 text-4xl font-semibold text-white fade--animation__heading sm:mt-6 md:text-5xl xl:text-6xl xl:leading-[1.2] 2xl:text-7xl">
+            {t.rich(`${slide.key}.heading`, {
+              br: () => <br />,
+            })}
+          </h2>
 
-          <ButtonPrimary
-            color="white"
-            className="mt-10 bg-white fade--animation__button sm:mt-20"
-            href={item.btnHref || '#'}
-          >
-            <span className="me-2">{item.btnText}</span>
+          <ButtonPrimary color="white" className="mt-10 bg-white fade--animation__button sm:mt-20" href={slide.btnHref}>
+            <span className="me-2">{t(`${slide.key}.btnText`)}</span>
             <HugeiconsIcon icon={Search01Icon} size={20} />
           </ButtonPrimary>
         </div>
@@ -177,8 +165,8 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
           <Image
             sizes="(max-width: 768px) 100vw, 60vw"
             className="h-auto w-full max-w-[40rem] object-contain fade--animation__image select-none"
-            src={item.imageUrl}
-            alt={item.heading}
+            src={slide.imageUrl}
+            alt={t(`${slide.key}.subHeading`)}
             width={790}
             height={790}
             priority
@@ -190,10 +178,11 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
 
   return (
     <div className={clsx('relative z-[1]', className)} {...handlers}>
-      {data.map((_, index) => renderItem(index))}
+      {HERO_SLIDES.map((_, index) => renderItem(index))}
 
       <button
         type="button"
+        aria-label="Next slide"
         className="absolute inset-y-px end-0 z-10 hidden cursor-pointer items-center justify-center px-10 text-neutral-700 lg:flex"
         onClick={handleClickNext}
       >
@@ -203,13 +192,14 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
           viewBox="0 0 24 24"
           strokeWidth={0.6}
           stroke="currentColor"
-          className="h-12 w-12"
+          className="h-12 w-12 text-white"
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
         </svg>
       </button>
       <button
         type="button"
+        aria-label="Previous slide"
         className="absolute inset-y-px start-0 z-10 hidden cursor-pointer items-center justify-center px-10 text-neutral-700 lg:flex"
         onClick={handleClickPrev}
       >
@@ -219,7 +209,7 @@ const SectionHero2: FC<Props> = ({ className = '' }) => {
           viewBox="0 0 24 24"
           strokeWidth={0.6}
           stroke="currentColor"
-          className="h-12 w-12"
+          className="h-12 w-12 text-white"
         >
           <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
         </svg>

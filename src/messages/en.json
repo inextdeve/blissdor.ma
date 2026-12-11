@@ -1,16 +1,177 @@
 {
   "Global": {
     "showAllPhotos": "Show all photos",
-    "currency": "DH"
+    "currency": "DH",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "Auth": {
+    "login": {
+      "meta": {
+        "title": "Login | Blissdor",
+        "description": "Login to start new experience of shopping with blissdor"
+      },
+      "title": "Login",
+      "signingIn": "Signing In ...",
+      "newUser": "New user?",
+      "createAnAccount": "Create an account"
+    },
+    "signUp": {
+      "meta": {
+        "title": "Sign up | Blissdor",
+        "description": "Sign up to start new experience of shopping with blissdor"
+      },
+      "title": "Sign Up",
+      "SigningUp": "Signing up...",
+      "continue": "Continue",
+      "alreadyHaveAcc": "Already have an account ?",
+      "signIn": "Sign in"
+    },
+    "form": {
+      "google": "Google",
+      "or": "OR",
+      "password": "Password",
+      "email": "Email",
+      "forgetPassword": "Forget Password ?",
+      "name": "Name",
+      "confirmPassword": "Confirm Password",
+      "continue": "Continue"
+    }
+  },
+  "HeroSlider": {
+    "slides": {
+      "slide1": {
+        "subHeading": "Natural beauty. Timeless care.",
+        "heading": "Handcrafted Natural Soaps, Inspired by Nature",
+        "btnText": "Explore Our Collection"
+      },
+      "slide2": {
+        "subHeading": "Natural beauty. Timeless care.",
+        "heading": "Handcrafted Natural Soaps, Inspired by Nature",
+        "btnText": "Explore Our Collection"
+      }
+    }
+  },
+  "HowItWorks": {
+    "steps": {
+      "discover": {
+        "title": "Discover Your Favorites",
+        "description": "Explore our collection of handmade soaps and find the perfect match for your skincare ritual."
+      },
+      "choose": {
+        "title": "Choose Your Soap",
+        "description": "Select your favorite products and add a little natural care to your basket."
+      },
+      "prepared": {
+        "title": "Prepared with Care",
+        "description": "Every order is carefully packed and prepared with love, ready to make its way to you."
+      },
+      "enjoy": {
+        "title": "Enjoy Your Ritual",
+        "description": "Unwrap your {brand} experience and enjoy a moment of natural care, made in Morocco."
+      }
+    }
+  },
+  "Socials": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "followOn": "Follow us on {platform}"
+  },
+  "Navbar": {
+    "home": "Home",
+    "language": {
+      "label": "Language",
+      "ar": "Arabic",
+      "fr": "French",
+      "en": "English"
+    },
+    "collections": {
+      "label": "Collections",
+      "items": {
+        "handmadeSoap": {
+          "label": "Handmade Soap",
+          "description": "New products"
+        },
+        "beautySoaps": {
+          "label": "Beauty Soaps",
+          "description": "Targeted natural care for a radiant complexion."
+        },
+        "bathBombs": {
+          "label": "Bath Bombs",
+          "description": "Sparkling relaxation"
+        },
+        "decoratedSoap": {
+          "label": "Decorated Soap",
+          "description": "Touch of art"
+        },
+        "petrichorSoap": {
+          "label": "Petrichor Soap",
+          "description": "Luxury and nobility"
+        },
+        "accessories": {
+          "label": "Accessories",
+          "description": "Beauty & Accessories"
+        }
+      },
+      "shopCta": {
+        "title": "Go to our shop",
+        "description": "Look for what you need and love."
+      }
+    },
+    "sidebar": {
+      "brandDescription": "Discover handcrafted soaps made with care for every skin type. Treat yourself to natural ingredients, nourishing scents, and everyday luxury.",
+      "actionBtn": "Shop Now",
+      "searchPlaceholder": "Type and press enter"
+    },
+    "userMenu": {
+      "myAccount": "My Account",
+      "myOrders": "My Orders",
+      "wishlist": "Wishlist",
+      "help": "Help",
+      "logout": "Log out",
+      "login": "Login"
+    }
+  },
+  "CartSidebar": {
+    "ariaLabel": "Shopping cart",
+    "title": "Shopping Cart",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping and taxes calculated at checkout.",
+    "orderSummary": "Order Summary",
+    "or": "or",
+    "actions": {
+      "viewCart": "View Cart",
+      "checkout": "Checkout",
+      "continueShopping": "Continue Shopping"
+    },
+    "empty": {
+      "message": "Your cart is empty."
+    },
+    "unauthenticated": {
+      "message": "Please log in to see your cart.",
+      "loginButton": "Log in"
+    },
+    "cartProduct": {
+      "quantity": "Quantity",
+      "remove": "Remove"
+    }
   },
   "Home": {
     "meta": {
       "title": "Handmade Natural Soaps & Artisan Skincare | Blissdor",
       "description": "Blissdor creates handmade natural soaps crafted with premium botanical oils and nourishing ingredients. Discover artisan skincare for healthy, radiant, and beautiful skin."
     },
-    "testimonials": {
-      "heading": "What Our Customers Are Saying",
-      "subHeading": "Let's see what people think of {brand}"
+
+    "sections": {
+      "collections": "Explore Our Collections",
+      "newArrivals": "New Arrivals",
+      "ourBestsellers": "Our Bestsellers",
+      "featuredThisWeek": "Featured This Week",
+      "testimonials": {
+        "heading": "What Our Customers Are Saying",
+        "subHeading": "Let's see what people think of Blissdor"
+      }
     }
   },
   "SuccessOrder": {
