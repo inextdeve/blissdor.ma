@@ -23,7 +23,7 @@ const HomeView = async () => {
       )}
       {newProducts?.items && (
         <SectionSliderProductCard
-          data={newProducts.items}
+          data={[...newProducts.items].slice(4)}
           heading={t('ourBestsellers.heading')}
           subHeading={t('ourBestsellers.headingDim')}
         />
@@ -34,7 +34,7 @@ const HomeView = async () => {
         <SectionSliderLargeProduct
           heading={t('featuredThisWeek.heading')}
           headingDim={t('featuredThisWeek.headingDim')}
-          products={newProducts.items}
+          products={[...newProducts.items].reverse()}
         />
       )}
     </div>
