@@ -1,3 +1,4 @@
+import { emailTemplate } from '@/constants'
 import { db } from '@/db'
 import * as schema from '@/db/schema'
 import { betterAuth } from 'better-auth'
@@ -34,11 +35,7 @@ export const auth = betterAuth({
       await sendEmail({
         to: user.email,
         subject: 'Reset your password',
-        text: `
-        <h2>Reset your password</h2>
-        <p>Click the link below to reset your password:</p>
-        <a href="${url}">Reset password</a>
-      `,
+        html: emailTemplate(url),
       })
     },
 

@@ -132,7 +132,7 @@ export const SignUpView = () => {
                 </Field>
                 <Field>
                   <Label>{t('form.email')}</Label>
-                  <Input type="email" placeholder="example@example.com" {...register('email')} />
+                  <Input type="email" placeholder="ahmed@example.com" {...register('email')} />
                 </Field>
 
                 <Field>

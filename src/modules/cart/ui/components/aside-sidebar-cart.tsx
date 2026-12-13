@@ -42,7 +42,7 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
 
   if (!session.data?.user.id) {
     return (
-      <Aside openFrom="right" type="cart" heading="Shopping Cart">
+      <Aside openFrom="right" type="cart" heading={t('title')}>
         <div className={clsx('flex h-full flex-col', className)}>
           <div className="z-10 mt-20 flex flex-col items-center rounded-sm p-4 text-center">
             <p>{t('unauthenticated.message')}</p>
@@ -57,7 +57,7 @@ const AsideSidebarCart = ({ className = '' }: Props) => {
     )
   } else if (!cart || cart.lines.length === 0) {
     return (
-      <Aside openFrom="right" type="cart" heading="Shopping Cart">
+      <Aside openFrom="right" type="cart" heading={t('title')}>
         <div className={clsx('flex h-full flex-col', className)}>
           <div className="z-10 mt-20 flex flex-col items-center rounded-sm p-4 text-center">
             <p>{t('empty.message')}</p>

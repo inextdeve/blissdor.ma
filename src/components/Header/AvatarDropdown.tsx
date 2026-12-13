@@ -66,8 +66,7 @@ const UserList = () => {
 
       {/* ------------------ 2 --------------------- */}
       <Link
-        // href={'/orders'}
-        href={''}
+        href={'/orders'}
         className="-m-3 flex items-center rounded-lg p-2 transition duration-150 ease-in-out hover:bg-neutral-100 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-orange-500/50 dark:hover:bg-neutral-700"
       >
         <div className="flex shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-300">
@@ -80,8 +79,7 @@ const UserList = () => {
 
       {/* ------------------ 2 --------------------- */}
       <Link
-        // href={'/account-wishlists'}
-        href={''}
+        href={'/account-wishlists'}
         className="-m-3 flex items-center rounded-lg p-2 transition duration-150 ease-in-out hover:bg-neutral-100 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-orange-500/50 dark:hover:bg-neutral-700"
       >
         <div className="flex shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-300">

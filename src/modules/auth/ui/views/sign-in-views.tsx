@@ -11,16 +11,9 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-
-const formSchema = z.object({
-  email: z.email('Invalid email address'),
-  password: z.string().min(1, 'Password is required'),
-})
-
-type FormValues = z.infer<typeof formSchema>
 
 export const SignInView = ({ className, titleClassName }: { className?: string; titleClassName?: string }) => {
   const router = useRouter()
@@ -29,6 +22,17 @@ export const SignInView = ({ className, titleClassName }: { className?: string; 
   const [pending, setPending] = useState(false)
   const currentPath = usePathname()
   const returnPath = currentPath && currentPath.length > 3 && !currentPath.includes('/login') ? currentPath : null
+
+  const formSchema = useMemo(
+    () =>
+      z.object({
+        email: z.email(t('validation.invalidEmail')),
+        password: z.string().min(1, t('validation.passwordRequired')),
+      }),
+    [t]
+  )
+
+  type FormValues = z.infer<typeof formSchema>
 
   const {
     register,

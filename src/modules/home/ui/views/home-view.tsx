@@ -14,13 +14,29 @@ const HomeView = async () => {
 
   return (
     <div className="relative container my-24 flex flex-col gap-y-24 lg:my-32 lg:gap-y-32">
-      {newProducts?.items && <SectionSliderProductCard heading={t('newArrivals')} data={newProducts.items} />}
       {newProducts?.items && (
-        <SectionSliderProductCard data={newProducts.items} heading={t('ourBestsellers')} subHeading="" />
+        <SectionSliderProductCard
+          heading={t('newArrivals.heading')}
+          subHeading={t('newArrivals.headingDim')}
+          data={newProducts.items}
+        />
+      )}
+      {newProducts?.items && (
+        <SectionSliderProductCard
+          data={newProducts.items}
+          heading={t('ourBestsellers.heading')}
+          subHeading={t('ourBestsellers.headingDim')}
+        />
       )}
       <Divider />
-      <SectionClientSay heading={t('testimonials.heading')} subHeading={t('testimonials.subHeading')} />
-      {newProducts?.items && <SectionSliderLargeProduct heading={t('featuredThisWeek')} products={newProducts.items} />}
+      <SectionClientSay heading={t('testimonials.heading')} subHeading={t('testimonials.headingDim')} />
+      {newProducts?.items && (
+        <SectionSliderLargeProduct
+          heading={t('featuredThisWeek.heading')}
+          headingDim={t('featuredThisWeek.headingDim')}
+          products={newProducts.items}
+        />
+      )}
     </div>
   )
 }

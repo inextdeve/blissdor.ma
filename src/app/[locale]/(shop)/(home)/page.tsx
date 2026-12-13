@@ -20,11 +20,17 @@ async function PageHome() {
   const { items: featuredCollections } = await queryClient.fetchQuery(
     trpc.collections.getMany.queryOptions({ featured: true })
   )
+  const t = await getTranslations('Home.sections')
 
   return (
     <div className="nc-PageHome relative overflow-hidden">
       <SectionHero2 />
-      <SectionCollectionSlider className="mt-24 lg:mt-32" collections={featuredCollections} />
+      <SectionCollectionSlider
+        className="mt-24 lg:mt-32"
+        collections={featuredCollections}
+        heading={t('collections.heading')}
+        headingDim={t('collections.headingDim')}
+      />
       <HomeView />
       <div className="pb-16">
         <SectionHowItWork />

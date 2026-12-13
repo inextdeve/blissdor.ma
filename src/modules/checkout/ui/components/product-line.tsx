@@ -5,11 +5,13 @@ import { useTRPC } from '@/trpc/client'
 import { PaintBucketIcon, WeightScale01Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 
 const ProductLine = ({ product }: { product: CartProductLine }) => {
+  const t = useTranslations('CheckoutPage')
   const trpc = useTRPC()
   const queryClient = useQueryClient()
   const { name, price, image, size, color, quantity, id } = product
@@ -92,7 +94,7 @@ const ProductLine = ({ product }: { product: CartProductLine }) => {
 
           <div className="relative z-10 mt-3 flex items-center text-sm font-medium text-primary-600 hover:text-primary-500">
             <span className="cursor-pointer" onClick={() => onRemoveItem({ itemId: id })}>
-              Remove
+              {t('productLine.remove')}
             </span>
           </div>
         </div>

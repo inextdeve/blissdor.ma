@@ -282,22 +282,22 @@ export const getLanguages = async () => {
   return [
     {
       id: 'English',
-      name: 'English',
+      name: 'english',
       description: 'United State',
       href: '/en',
       active: true,
     },
     {
       id: 'Francais',
-      name: 'Francais',
+      name: 'french',
       description: 'French',
       href: '/fr',
     },
     {
       id: 'Arabic',
-      name: 'Arabic',
+      name: 'arabic',
       description: 'Morocco',
-      href: '#',
+      href: '/ar',
     },
   ]
 }

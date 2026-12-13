@@ -5,10 +5,13 @@ import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
 import { Loader } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'react-hot-toast'
 
 const ResetPasswordView = ({ token }: { token: string }) => {
+  const t = useTranslations('Auth.resetPassword')
+  const locale = useLocale()
   const [pending, setIsPending] = useState(false)
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -20,13 +23,13 @@ const ResetPasswordView = ({ token }: { token: string }) => {
     const confirmPassword = formData.get('confirmPassword') as string
 
     if (newPassword !== confirmPassword) {
-      toast.error('Passwords do not match')
+      toast.error(t('toast.passwordMismatch'))
       setIsPending(false)
       return
     }
 
     if (!token) {
-      toast.error('Invalid or expired reset link')
+      toast.error(t('toast.invalidToken'))
       setIsPending(false)
       return
     }
@@ -38,14 +41,14 @@ const ResetPasswordView = ({ token }: { token: string }) => {
       })
 
       if (error) {
-        toast.error(error.message || 'Could not reset password')
+        toast.error(error.message || t('toast.errorDefault'))
         return
       }
 
-      toast.success('Password reset successfully')
-      window.location.href = '/login'
+      toast.success(t('toast.success'))
+      window.location.href = `/${locale}/login`
     } catch {
-      toast.error('Something went wrong. Please try again.')
+      toast.error(t('toast.unexpectedError'))
     } finally {
       setIsPending(false)
     }
@@ -55,11 +58,9 @@ const ResetPasswordView = ({ token }: { token: string }) => {
     <div className="container mb-24 lg:mb-32">
       <header className="mx-auto mb-14 max-w-2xl text-center sm:mb-16 lg:mb-20">
         <h1 className="mt-20 text-3xl font-semibold text-neutral-900 md:text-5xl dark:text-neutral-100">
-          Reset password
+          {t('title')}
         </h1>
-        <span className="mt-4 block text-sm text-neutral-700 sm:text-base dark:text-neutral-200">
-          Enter your new password below
-        </span>
+        <span className="mt-4 block text-sm text-neutral-700 sm:text-base dark:text-neutral-200">{t('subtitle')}</span>
       </header>
 
       <div className="mx-auto max-w-md">
@@ -67,23 +68,35 @@ const ResetPasswordView = ({ token }: { token: string }) => {
           <Fieldset>
             <FieldGroup>
               <Field>
-                <Label>New password</Label>
-                <Input type="password" name="password" placeholder="Enter your new password" required />
+                <Label>{t('fields.newPassword.label')}</Label>
+                <Input
+                  type="password"
+                  name="password"
+                  placeholder={t('fields.newPassword.placeholder')}
+                  autoComplete="new-password"
+                  required
+                />
               </Field>
 
               <Field>
-                <Label>Confirm password</Label>
-                <Input type="password" name="confirmPassword" placeholder="Confirm your new password" required />
+                <Label>{t('fields.confirmPassword.label')}</Label>
+                <Input
+                  type="password"
+                  name="confirmPassword"
+                  placeholder={t('fields.confirmPassword.placeholder')}
+                  autoComplete="new-password"
+                  required
+                />
               </Field>
 
               <ButtonPrimary className="w-full" type="submit" disabled={pending || !token}>
                 {pending ? (
                   <>
-                    <Loader className="size-4 animate-spin" />
-                    Resetting...
+                    <Loader className="me-2 size-4 animate-spin" />
+                    <span>{t('submittingButton')}</span>
                   </>
                 ) : (
-                  'Reset password'
+                  t('submitButton')
                 )}
               </ButtonPrimary>
             </FieldGroup>

@@ -1,6 +1,7 @@
 import { CollectionGetMany } from '@/modules/collections/types'
 import { Button } from '@/shared/Button/Button'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 import { Link } from './Link'
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 const CollectionCard3: FC<Props> = ({ className = '', collection }) => {
+  const t = useTranslations('CollectionCard3')
   if (!collection.slug) {
     return null
   }
@@ -43,7 +45,7 @@ const CollectionCard3: FC<Props> = ({ className = '', collection }) => {
               </div>
               <div className="mt-auto">
                 <Button color="light" className="[--btn-border:white]/0">
-                  Show me all
+                  {t('actions.shopNow')}
                 </Button>
               </div>
             </div>
