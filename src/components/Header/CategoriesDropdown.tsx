@@ -3,6 +3,7 @@
 import { getHeaderDropdownCategories } from '@/data/navigation'
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
+import { useTranslations } from 'next-intl'
 import { Link } from '../Link'
 
 interface Props {
@@ -11,11 +12,12 @@ interface Props {
 }
 
 export default function CategoriesDropdown({ className, categories }: Props) {
+  const t = useTranslations('Navbar')
   return (
     <div className={className}>
       <Popover className="group">
         <PopoverButton className="-m-2.5 flex items-center rounded-md p-2.5 text-sm font-medium focus:outline-hidden sm:text-base">
-          <span>Collections</span>
+          <span>{t('collections.label')}</span>
           <ChevronDownIcon className="ms-2 size-5 text-neutral-700 group-data-open:-rotate-180" aria-hidden="true" />
         </PopoverButton>
 
@@ -36,8 +38,8 @@ export default function CategoriesDropdown({ className, categories }: Props) {
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-500/5 text-primary-500 sm:h-12 sm:w-12 dark:text-primary-200"
                 />
                 <div className="ms-4">
-                  <p className="text-sm font-medium">{item.name}</p>
-                  <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-300">{item.description}</p>
+                  <p className="text-sm font-medium">{t(item.key)}</p>
+                  <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-300">{t(item.description)}</p>
                 </div>
               </Link>
             ))}
@@ -45,9 +47,9 @@ export default function CategoriesDropdown({ className, categories }: Props) {
           {/* FOOTER */}
           <div className="bg-neutral-50 p-6 dark:bg-neutral-700">
             <Link href="/collections/all">
-              <span className="block text-sm font-medium">Go to our shop </span>
+              <span className="block text-sm font-medium">{t('collections.shopCta.title')}</span>
               <span className="mt-0.5 block text-sm text-neutral-500 dark:text-neutral-400">
-                Look for what you need and love.
+                {t('collections.shopCta.description')}
               </span>
             </Link>
           </div>

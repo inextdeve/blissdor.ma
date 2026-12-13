@@ -5,6 +5,7 @@ import Avatar from '@/shared/Avatar/Avatar'
 import { Button, Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { UserCircle02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
+import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import { Divider } from '../Divider'
 import { Link } from '../Link'
@@ -19,6 +20,7 @@ interface Props {
 }
 
 const UserList = () => {
+  const t = useTranslations('Navbar.userMenu')
   const router = useRouter()
   const { data, isPending } = authClient.useSession()
 
@@ -58,35 +60,33 @@ const UserList = () => {
           <UserIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'My Account'}</p>
+          <p className="text-sm font-medium">{t('myAccount')}</p>
         </div>
       </Link>
 
       {/* ------------------ 2 --------------------- */}
       <Link
-        // href={'/orders'}
-        href={''}
+        href={'/orders'}
         className="-m-3 flex items-center rounded-lg p-2 transition duration-150 ease-in-out hover:bg-neutral-100 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-orange-500/50 dark:hover:bg-neutral-700"
       >
         <div className="flex shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-300">
           <NotepadIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">My Orders</p>
+          <p className="text-sm font-medium">{t('myOrders')}</p>
         </div>
       </Link>
 
       {/* ------------------ 2 --------------------- */}
       <Link
-        // href={'/account-wishlists'}
-        href={''}
+        href={'/account-wishlists'}
         className="-m-3 flex items-center rounded-lg p-2 transition duration-150 ease-in-out hover:bg-neutral-100 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-orange-500/50 dark:hover:bg-neutral-700"
       >
         <div className="flex shrink-0 items-center justify-center text-neutral-500 dark:text-neutral-300">
           <HeartIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">Wishlist</p>
+          <p className="text-sm font-medium">{t('wishlist')}</p>
         </div>
       </Link>
 
@@ -101,7 +101,7 @@ const UserList = () => {
           <HelpIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'Help'}</p>
+          <p className="text-sm font-medium">{t('help')}</p>
         </div>
       </Link>
 
@@ -114,7 +114,7 @@ const UserList = () => {
           <LogoutIcon />
         </div>
         <div className="ml-4">
-          <p className="text-sm font-medium">{'Log out'}</p>
+          <p className="text-sm font-medium">{t('logout')}</p>
         </div>
       </Button>
     </div>
@@ -122,6 +122,7 @@ const UserList = () => {
 }
 
 export default function AvatarDropdown({ className }: Props) {
+  const t = useTranslations('Navbar.userMenu')
   const { data } = authClient.useSession()
 
   return (
@@ -148,7 +149,7 @@ export default function AvatarDropdown({ className }: Props) {
                   <LogoutIcon />
                 </div>
                 <div className="ml-4">
-                  <p className="text-sm font-medium">{'Log in'}</p>
+                  <p className="text-sm font-medium">{t('login')}</p>
                 </div>
               </Link>
             </div>

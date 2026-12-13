@@ -1,23 +1,23 @@
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "@/db";
-
-import * as schema from "@/db/schema";
+import { emailTemplate } from '@/constants'
+import { db } from '@/db'
+import * as schema from '@/db/schema'
+import { betterAuth } from 'better-auth'
+import { drizzleAdapter } from 'better-auth/adapters/drizzle'
+import { sendEmail } from './email'
 
 export const auth = betterAuth({
   user: {
     additionalFields: {
       gender: {
-        type: "string",
+        type: 'string',
       },
       phone: {
-        type: "string",
+        type: 'string',
       },
       address: {
-        type: "string",
+        type: 'string',
       },
     },
-  
   },
   socialProviders: {
     github: {
@@ -31,9 +31,18 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    sendResetPassword: async ({ user, url, token }) => {
+      await sendEmail({
+        to: user.email,
+        subject: 'Reset your password',
+        html: emailTemplate(url),
+      })
+    },
+
+    revokeSessionsOnPasswordReset: true,
   },
   database: drizzleAdapter(db, {
-    provider: "pg",
+    provider: 'pg',
     schema: { ...schema },
   }),
-});
+})

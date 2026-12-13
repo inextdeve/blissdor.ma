@@ -2,12 +2,16 @@ import { Link } from '@/components/Link'
 import Prices from '@/components/Prices'
 import { getOrders, type TOrder } from '@/data/data'
 import { Button } from '@/shared/Button/Button'
-import { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
 
-export const metadata: Metadata = {
-  title: 'Orders',
-  description: 'Orders History page',
+export async function generateMetadata() {
+  const t = await getTranslations('AccountOrdersPage.meta')
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  }
 }
 
 const Order = ({ order }: { order: TOrder }) => {
@@ -78,20 +82,25 @@ const Order = ({ order }: { order: TOrder }) => {
 }
 
 const Page = async () => {
+  const t = await getTranslations('AccountOrdersPage')
   const orders = await getOrders()
 
   return (
     <div className="flex flex-col gap-y-10 sm:gap-y-12">
       {/* HEADING */}
       <div>
-        <h1 className="text-2xl font-semibold">Order history</h1>
-        <p className="mt-4 text-neutral-500 dark:text-neutral-400">
-          Check the status of recent orders, manage returns, and discover similar products.
-        </p>
+        <h1 className="text-2xl font-semibold">{t('heading')}</h1>
+        <p className="mt-4 text-neutral-500 dark:text-neutral-400">{t('subtitle')}</p>
       </div>
-      {orders.map((order) => (
+
+      {/* {orders.map((order) => (
         <Order key={order.number} order={order} />
-      ))}
+      ))} */}
+
+      <div className="rounded-xl border border-neutral-200 py-16 text-center dark:border-neutral-700">
+        <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">{t('empty.title')}</h2>
+        <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">{t('empty.description')}</p>
+      </div>
     </div>
   )
 }

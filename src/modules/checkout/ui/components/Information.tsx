@@ -22,12 +22,14 @@ import { HugeiconsIcon, IconSvgElement } from '@hugeicons/react'
 import { useIsFetching, useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
 import { Loader2 } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 
 type Tab = 'ContactInfo' | 'ShippingAddress' | 'PaymentMethod'
 
 const Information = () => {
+  const t = useTranslations('CheckoutPage.information')
   const trpc = useTRPC()
 
   const { data: user } = useQuery(trpc.user.get.queryOptions())
@@ -44,7 +46,7 @@ const Information = () => {
   if (!user) {
     return (
       <div className="flex h-96 items-center justify-center">
-        <p className="text-lg font-semibold text-neutral-700 dark:text-neutral-300">Loading...</p>
+        <p className="text-lg font-semibold text-neutral-700 dark:text-neutral-300">{t('loading')}</p>
       </div>
     )
   }
@@ -53,9 +55,10 @@ const Information = () => {
     <div className="space-y-6 sm:space-y-8">
       <div id="ContactInfo" className="scroll-mt-5 rounded-xl border">
         <TabHeader
-          title="Contact information"
+          title={t('contact.tabTitle')}
+          changeLabel={t('change')}
           icon={UserCircle02Icon}
-          value={user?.name + ' / ' + user?.phone}
+          value={`${user?.name ?? ''} / ${user?.phone ?? ''}`}
           onClickChange={() => {
             setTabActive('ContactInfo')
             handleScrollToEl('ContactInfo')
@@ -73,7 +76,8 @@ const Information = () => {
 
       <div id="ShippingAddress" className="scroll-mt-5 rounded-xl border">
         <TabHeader
-          title="Shipping address"
+          title={t('shipping.tabTitle')}
+          changeLabel={t('change')}
           icon={Route02Icon}
           value={user?.address || ''}
           onClickChange={() => {
@@ -93,9 +97,10 @@ const Information = () => {
 
       <div id="PaymentMethod" className="scroll-mt-5 rounded-xl border">
         <TabHeader
-          title="Payment method"
+          title={t('payment.tabTitle')}
+          changeLabel={t('change')}
           icon={CreditCardPosIcon}
-          value="Cash on delivery"
+          value={t('payment.cod.label')}
           onClickChange={() => {
             setTabActive('PaymentMethod')
             handleScrollToEl('PaymentMethod')
@@ -116,11 +121,13 @@ const Information = () => {
 
 const TabHeader = ({
   title,
+  changeLabel,
   icon,
   value,
   onClickChange,
 }: {
   title: string
+  changeLabel: string
   icon: IconSvgElement
   value: string
   onClickChange: () => void
@@ -128,7 +135,7 @@ const TabHeader = ({
   return (
     <div className="flex flex-col items-start gap-5 p-5 sm:flex-row sm:p-6">
       <HugeiconsIcon icon={icon} size={24} className="sm:mt-1.5" />
-      <div className="sm:pl-3">
+      <div className="sm:ps-3">
         <h3 className="flex items-center gap-3 text-neutral-700 dark:text-neutral-400">
           <span className="tracking-tight uppercase">{title}</span>
           <HugeiconsIcon icon={Tick02Icon} size={24} className="mb-1 text-primary-500" />
@@ -136,17 +143,18 @@ const TabHeader = ({
         <div className="mt-1 text-sm font-semibold">{value}</div>
       </div>
       <button
-        className="rounded-lg bg-neutral-50 px-4 py-2 text-sm font-medium hover:bg-neutral-100 sm:ml-auto dark:bg-neutral-800 dark:hover:bg-neutral-700"
+        className="rounded-lg bg-neutral-50 px-4 py-2 text-sm font-medium hover:bg-neutral-100 sm:ms-auto dark:bg-neutral-800 dark:hover:bg-neutral-700"
         onClick={onClickChange}
         type="button"
       >
-        Change
+        {changeLabel}
       </button>
     </div>
   )
 }
 
 const ContactInfo = ({ onClose }: { onClose: () => void }) => {
+  const t = useTranslations('CheckoutPage.information')
   const trpc = useTRPC()
   const queryClient = useQueryClient()
   const { data: user } = useQuery(trpc.user.get.queryOptions())
@@ -156,7 +164,6 @@ const ContactInfo = ({ onClose }: { onClose: () => void }) => {
       onSuccess: async () => {
         onClose()
         await queryClient.invalidateQueries(trpc.user.get.queryOptions())
-        // toast.success('Account updated successfully')
       },
       onError: (e) => {
         toast.error(e.message)
@@ -177,7 +184,6 @@ const ContactInfo = ({ onClose }: { onClose: () => void }) => {
     updateUser.mutate({
       phone: formData.get('phone') as string,
     })
-    // You can add your update logic here, such as updating the user state or making an API call
   }
 
   return (
@@ -185,36 +191,29 @@ const ContactInfo = ({ onClose }: { onClose: () => void }) => {
       <Fieldset>
         <FieldGroup className="mt-0!">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-lg font-semibold">Contact infomation</h3>
-            {/* <p className="text-sm">
-              Do not have an account?{` `}
-              <Link href="/login" className="font-medium underline">
-                Log in
-              </Link>
-            </p> */}
+            <h3 className="text-lg font-semibold">{t('contact.heading')}</h3>
           </div>
           <Field className="max-w-lg">
-            <Label>Your phone number</Label>
+            <Label>{t('contact.phoneLabel')}</Label>
             <Input defaultValue={user?.phone || ''} type="tel" name="phone" />
           </Field>
           <Field className="max-w-lg">
-            <Label>Email address</Label>
+            <Label>{t('contact.emailLabel')}</Label>
             <Input type="email" name="email" defaultValue={user?.email} disabled />
           </Field>
           <Field>
             <CheckboxField>
               <Checkbox name="newsletter" defaultChecked />
-              <Label>Email me news and offers</Label>
+              <Label>{t('contact.newsletterLabel')}</Label>
             </CheckboxField>
           </Field>
 
-          {/* ============ */}
           <div className="flex flex-wrap gap-2.5 pt-4">
             <ButtonPrimary type="submit" disabled={updateUser.isPending}>
-              Save and go to Shipping address
+              {t('contact.saveAndContinue')}
             </ButtonPrimary>
             <ButtonThird type="button" onClick={onClose}>
-              Cancel
+              {t('cancel')}
             </ButtonThird>
           </div>
         </FieldGroup>
@@ -224,6 +223,7 @@ const ContactInfo = ({ onClose }: { onClose: () => void }) => {
 }
 
 const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
+  const t = useTranslations('CheckoutPage.information')
   const trpc = useTRPC()
   const queryClient = useQueryClient()
   const { data: user } = useQuery(trpc.user.get.queryOptions())
@@ -233,7 +233,6 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
       onSuccess: async () => {
         onClose()
         await queryClient.invalidateQueries(trpc.user.get.queryOptions())
-        // toast.success('Account updated successfully')
       },
       onError: (e) => {
         toast.error(e.message)
@@ -254,77 +253,33 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
     updateUser.mutate({
       address: formData.get('address') as string,
     })
-    // You can add your update logic here, such as updating the user state or making an API call
   }
 
   return (
     <form onSubmit={onSubmit}>
       <Fieldset>
         <FieldGroup className="mt-0!">
-          {/* <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4">
-            <Field>
-              <Label>First name</Label>
-              <Input defaultValue="Cole" name="first-name" />
-            </Field>
-            <Field>
-              <Label>Last name</Label>
-              <Input defaultValue="Enrico" name="last-name" />
-            </Field>
-          </div> */}
-
-          {/* ============ */}
           <div className="grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4">
             <Field className="sm:col-span-2">
-              <Label>Address</Label>
-              <Input placeholder="" defaultValue={user?.address! || ''} type={'text'} name="address" />
+              <Label>{t('shipping.addressLabel')}</Label>
+              <Input placeholder="" defaultValue={user?.address! || ''} type="text" name="address" />
             </Field>
-            {/* <Field>
-              <Label>Apt, Suite *</Label>
-              <Input defaultValue="55U - DD5 " name="apt-suite" />
-            </Field> */}
           </div>
 
-          {/* ============ */}
-          {/* <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-4">
-            <Field>
-              <Label>City</Label>
-              <Input defaultValue="Norris" name="city" />
-            </Field>
-            <Field>
-              <Label>Country</Label>
-              <Select defaultValue="United States " name="country">
-                <option value="United States">United States</option>
-                <option value="United States">Canada</option>
-                <option value="United States">Mexico</option>
-                <option value="United States">Israel</option>
-                <option value="United States">France</option>
-                <option value="United States">England</option>
-                <option value="United States">Laos</option>
-                <option value="United States">China</option>
-              </Select>
-            </Field>
-            <Field>
-              <Label>State/Province</Label>
-              <Input defaultValue="Texas" name="state-province" />
-            </Field>
-            <Field>
-              <Label>Postal code</Label>
-              <Input defaultValue="2500" name="postal-code" />
-            </Field>
-          </div> */}
-
           <Field className="max-w-lg">
-            <Legend>Address type</Legend>
+            <Legend>{t('shipping.addressTypeLegend')}</Legend>
             <RadioGroup
               className="mt-1.5 grid grid-cols-1 gap-2 space-y-0! sm:grid-cols-2 sm:gap-3"
               name="address-type"
               defaultValue="at-home"
-              aria-label="Address type"
+              aria-label={t('shipping.addressTypeAriaLabel')}
             >
               <RadioField>
                 <Label>
                   <span className="text-sm font-medium">
-                    Home <span className="font-light">(All Day Delivery)</span>
+                    {t.rich('shipping.homeOption', {
+                      hours: (chunks) => <span className="font-light">{chunks}</span>,
+                    })}
                   </span>
                 </Label>
                 <Radio value="at-home" defaultChecked />
@@ -333,10 +288,10 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
               <RadioField>
                 <Label>
                   <span className="text-sm font-medium">
-                    Office{' '}
-                    <span className="font-light">
-                      (Delivery <span className="font-medium">9 AM - 5 PM</span>)
-                    </span>
+                    {t.rich('shipping.officeOption', {
+                      hours: (chunks) => <span className="font-light">{chunks}</span>,
+                      window: (chunks) => <span className="font-medium">{chunks}</span>,
+                    })}
                   </span>
                 </Label>
                 <Radio value="at-office" />
@@ -344,10 +299,9 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
             </RadioGroup>
           </Field>
 
-          {/* ============ */}
           <div className="flex flex-wrap gap-2.5 pt-6">
             <ButtonPrimary type="submit" disabled={updateUser.isPending}>
-              Next to payment method
+              {t('shipping.nextToPayment')}
               {updateUser.isPending && (
                 <span>
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -355,7 +309,7 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
               )}
             </ButtonPrimary>
             <ButtonThird type="button" onClick={onClose}>
-              Cancel
+              {t('cancel')}
             </ButtonThird>
           </div>
         </FieldGroup>
@@ -365,13 +319,12 @@ const ShippingAddress = ({ onClose }: { onClose: () => void }) => {
 }
 
 const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
+  const t = useTranslations('CheckoutPage.information')
   const trpc = useTRPC()
   const [mothodActive, setMethodActive] = useState<'Credit-Card' | 'Internet-banking' | 'Wallet' | 'COD'>('COD')
 
   const isCartFetching = useIsFetching(trpc.cart.get.queryOptions()) > 0
-
   const isUpdatingQuantity = useIsMutating(trpc.cart.updateItemQuantity.mutationOptions()) > 0
-
   const isCartUpdating = isCartFetching || isUpdatingQuantity
 
   const renderCOD = () => {
@@ -380,7 +333,7 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
       <div>
         <RadioGroup
           name="payment-method"
-          aria-label="Payment method"
+          aria-label={t('payment.ariaLabel')}
           onChange={(e) => setMethodActive(e as any)}
           value={mothodActive}
         >
@@ -395,16 +348,13 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
               >
                 <HugeiconsIcon icon={CreditCardIcon} size={24} />
               </div>
-              <p className="font-medium sm:text-base">Cash on delivery</p>
+              <p className="font-medium sm:text-base">{t('payment.cod.label')}</p>
             </Label>
           </RadioField>
         </RadioGroup>
 
-        <div className={clsx('py-6 sm:pl-10', active ? 'block' : 'hidden')}>
-          <p className="leading-relaxed text-neutral-600 dark:text-neutral-400">
-            Pay securely when your order arrives. Please have the exact amount ready for the delivery driver. Your order
-            will be processed once payment is received.
-          </p>
+        <div className={clsx('py-6 sm:ps-10', active ? 'block' : 'hidden')}>
+          <p className="leading-relaxed text-neutral-600 dark:text-neutral-400">{t('payment.cod.description')}</p>
         </div>
       </div>
     )
@@ -416,7 +366,7 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
       <div>
         <RadioGroup
           name="payment-method"
-          aria-label="Payment method"
+          aria-label={t('payment.ariaLabel')}
           onChange={(e) => setMethodActive(e as any)}
           value={mothodActive}
         >
@@ -431,28 +381,28 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
               >
                 <HugeiconsIcon icon={CreditCardIcon} size={24} />
               </div>
-              <p className="font-medium sm:text-base">Debit / Credit Card (Soon)</p>
+              <p className="font-medium sm:text-base">{t('payment.card.label')}</p>
             </Label>
           </RadioField>
         </RadioGroup>
 
-        <div className={clsx('space-y-5 py-6 sm:pl-10', active ? 'block' : 'hidden')}>
+        <div className={clsx('space-y-5 py-6 sm:ps-10', active ? 'block' : 'hidden')}>
           <Field className="max-w-lg">
-            <Label>Card number</Label>
+            <Label>{t('payment.card.cardNumberLabel')}</Label>
             <Input autoComplete="off" name="card-number" />
           </Field>
           <Field className="max-w-lg">
-            <Label>Name on Card</Label>
+            <Label>{t('payment.card.nameOnCardLabel')}</Label>
             <Input autoComplete="off" name="name-on-card" />
           </Field>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Field className="flex-2/3">
-              <Label>Expiration date (MM/YY)</Label>
-              <Input autoComplete="off" placeholder="MM/YY" name="expiration-date" />
+              <Label>{t('payment.card.expirationLabel')}</Label>
+              <Input autoComplete="off" placeholder={t('payment.card.expirationPlaceholder')} name="expiration-date" />
             </Field>
             <Field className="flex-1/3">
-              <Label>CVC</Label>
-              <Input autoComplete="off" placeholder="CVC" name="cvc" />
+              <Label>{t('payment.card.cvcLabel')}</Label>
+              <Input autoComplete="off" placeholder={t('payment.card.cvcPlaceholder')} name="cvc" />
             </Field>
           </div>
         </div>
@@ -466,7 +416,7 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
       <div>
         <RadioGroup
           name="payment-method"
-          aria-label="Payment method"
+          aria-label={t('payment.ariaLabel')}
           onChange={(e) => setMethodActive(e as any)}
           value={mothodActive}
         >
@@ -481,30 +431,30 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
               >
                 <HugeiconsIcon icon={InternetIcon} size={24} />
               </div>
-              <p className="font-medium sm:text-base">Internet banking</p>
+              <p className="font-medium sm:text-base">{t('payment.bank.label')}</p>
             </Label>
           </RadioField>
         </RadioGroup>
 
-        <div className={clsx('py-6 sm:pl-10', active ? 'block' : 'hidden')}>
-          <Subheading>Your order will be delivered to you after you transfer to</Subheading>
+        <div className={clsx('py-6 sm:ps-10', active ? 'block' : 'hidden')}>
+          <Subheading>{t('payment.bank.transferNote')}</Subheading>
           <DescriptionList className="mt-3.5">
-            <DescriptionTerm>Customer</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.customer')}</DescriptionTerm>
             <DescriptionDetails>BooliiTheme</DescriptionDetails>
 
-            <DescriptionTerm>Bank name</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.bankName')}</DescriptionTerm>
             <DescriptionDetails>Example Bank Name</DescriptionDetails>
 
-            <DescriptionTerm>Account number</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.accountNumber')}</DescriptionTerm>
             <DescriptionDetails>555 888 777</DescriptionDetails>
 
-            <DescriptionTerm>Sort code</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.sortCode')}</DescriptionTerm>
             <DescriptionDetails>999</DescriptionDetails>
 
-            <DescriptionTerm>IBAN</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.iban')}</DescriptionTerm>
             <DescriptionDetails>IBAN</DescriptionDetails>
 
-            <DescriptionTerm>BIC</DescriptionTerm>
+            <DescriptionTerm>{t('payment.bank.bic')}</DescriptionTerm>
             <DescriptionDetails>BIC/Swift</DescriptionDetails>
           </DescriptionList>
         </div>
@@ -518,7 +468,7 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
       <div>
         <RadioGroup
           name="payment-method"
-          aria-label="Payment method"
+          aria-label={t('payment.ariaLabel')}
           value={mothodActive}
           onChange={(e) => setMethodActive(e as any)}
         >
@@ -533,12 +483,12 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
               >
                 <HugeiconsIcon icon={Wallet03Icon} size={24} />
               </div>
-              <p className="font-medium sm:text-base">Google / Apple Wallet (Soon)</p>
+              <p className="font-medium sm:text-base">{t('payment.wallet.label')}</p>
             </Label>
           </RadioField>
         </RadioGroup>
 
-        <div className={clsx('py-6 sm:pl-10', active ? 'block' : 'hidden')}>
+        <div className={clsx('py-6 sm:ps-10', active ? 'block' : 'hidden')}>
           <p className="leading-relaxed text-neutral-600 dark:text-neutral-400"></p>
         </div>
       </div>
@@ -556,10 +506,10 @@ const PaymentMethod = ({ onClose }: { onClose: () => void }) => {
 
           {/* <div className="flex flex-wrap gap-2.5 pt-4">
             <ButtonPrimary className="min-w-56" type="button" disabled={isCartUpdating}>
-              Confirm order {isCartUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {t('payment.confirmOrder')} {isCartUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
             </ButtonPrimary>
             <ButtonThird type="button" onClick={onClose}>
-              Back to shipping address
+              {t('payment.backToShipping')}
             </ButtonThird>
           </div> */}
         </FieldGroup>

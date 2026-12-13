@@ -1,36 +1,40 @@
 import ProductCard from '@/components/ProductCard'
 import { getQueryClient, trpc } from '@/trpc/server'
-import { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
 
-export const metadata: Metadata = {
-  title: 'Saved Products',
-  description: 'Saved Blissdor Products',
+export async function generateMetadata() {
+  const t = await getTranslations('AccountWishlistsPage.meta')
+
+  return {
+    title: t('title'),
+    description: t('description'),
+  }
 }
 
 const Page = async () => {
-  const queryClient = getQueryClient();
-  const whishlistProducts = await queryClient.fetchQuery(trpc.wishlist.getMany.queryOptions());
-
+  const t = await getTranslations('AccountWishlistsPage')
+  const queryClient = getQueryClient()
+  const wishlistProducts = await queryClient.fetchQuery(trpc.wishlist.getMany.queryOptions())
 
   return (
     <div className="flex flex-col gap-y-10 sm:gap-y-12">
       <div>
-        <h1 className="text-2xl font-semibold">Wishlists</h1>
-        <p className="mt-4 text-neutral-500 dark:text-neutral-400">
-          Check out your wishlists. You can add or remove items from your wishlists.
-        </p>
+        <h1 className="text-2xl font-semibold">{t('heading')}</h1>
+        <p className="mt-4 text-neutral-500 dark:text-neutral-400">{t('subtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-3">
-        {whishlistProducts.map((product) => (
-          <ProductCard key={product.id} data={product} />
-        ))}
-      </div>
-
-      {/* Add show me more button when store grows */}
-      {/* <div className="flex items-center justify-center pt-10">
-        <ButtonPrimary>Show me more</ButtonPrimary>
-      </div> */}
+      {wishlistProducts.length > 0 ? (
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:gap-x-8 lg:grid-cols-3">
+          {wishlistProducts.map((product) => (
+            <ProductCard key={product.id} data={product} />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-neutral-200 py-16 text-center dark:border-neutral-700">
+          <h2 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">{t('empty.title')}</h2>
+          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">{t('empty.description')}</p>
+        </div>
+      )}
     </div>
   )
 }

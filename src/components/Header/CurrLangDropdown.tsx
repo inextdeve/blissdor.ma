@@ -15,10 +15,12 @@ import {
 import { GlobeAltIcon } from '@heroicons/react/24/outline'
 import { ChevronDownIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 import { Link } from '../Link'
 
 const Currencies = ({ currencies }: { currencies: Awaited<ReturnType<typeof getCurrencies>> }) => {
+  const t = useTranslations('Navbar.currency')
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {currencies.map((item, index) => (
@@ -31,7 +33,7 @@ const Currencies = ({ currencies }: { currencies: Awaited<ReturnType<typeof getC
           )}
         >
           <div dangerouslySetInnerHTML={{ __html: item.icon }} />
-          <p className="ml-2 text-sm font-medium">{item.name}</p>
+          <p className="ml-2 text-sm font-medium">{t(`${item.name}.label`)}</p>
         </Link>
       ))}
     </div>
@@ -39,6 +41,7 @@ const Currencies = ({ currencies }: { currencies: Awaited<ReturnType<typeof getC
 }
 
 const Languages = ({ languages }: { languages: Awaited<ReturnType<typeof getLanguages>> }) => {
+  const t = useTranslations('Navbar.language')
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {languages.map((item, index) => (
@@ -51,8 +54,8 @@ const Languages = ({ languages }: { languages: Awaited<ReturnType<typeof getLang
           )}
         >
           <div>
-            <p className="text-sm font-medium">{item.name}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">{item.description}</p>
+            <p className="text-sm font-medium">{t(`${item.name}.label`)}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{t(`${item.name}.description`)}</p>
           </div>
         </Link>
       ))}
@@ -76,12 +79,13 @@ const CurrLangDropdown: FC<Props> = ({
   currencies,
   panelClassName = 'mt-4 w-80',
 }) => {
+  const t = useTranslations('Navbar')
   return (
     <div className={className}>
       <Popover>
         <PopoverButton className="-m-2.5 flex items-center p-2.5 text-sm font-medium text-gray-800 focus:outline-hidden focus-visible:outline-hidden dark:text-neutral-200">
           <GlobeAltIcon className="size-[18px] opacity-80" />
-          <span className="ms-2">Language</span>
+          <span className="ms-2">{t('language.label')}</span>
           <ChevronDownIcon className="ms-1 size-4 group-data-open:rotate-180" aria-hidden="true" />
         </PopoverButton>
 
@@ -95,7 +99,7 @@ const CurrLangDropdown: FC<Props> = ({
         >
           <TabGroup>
             <TabList className="flex space-x-1 rounded-full bg-gray-100 p-1 dark:bg-neutral-700">
-              {['Language', 'Currency'].map((category) => (
+              {[t('language.label'), t('currency.label')].map((category) => (
                 <Tab
                   key={category}
                   className={({ selected }) =>

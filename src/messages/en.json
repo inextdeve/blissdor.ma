@@ -1,7 +1,567 @@
 {
   "Global": {
     "showAllPhotos": "Show all photos",
-    "currency": "DH"
+    "currency": "DH",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "ChangePasswordPage": {
+    "heading": "Update your password",
+    "subtitle": "Update your password to keep your account secure.",
+    "fields": {
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password"
+    },
+    "validation": {
+      "fillAllFields": "Please fill in all fields.",
+      "passwordMismatch": "New passwords do not match.",
+      "passwordMinLength": "Password must be at least 8 characters.",
+      "samePassword": "Your new password must be different from your current password."
+    },
+    "toast": {
+      "updateFailed": "Unable to update your password.",
+      "updateSuccess": "Your password has been updated successfully.",
+      "unexpectedError": "Something went wrong. Please try again."
+    },
+    "submit": {
+      "default": "Update password",
+      "updating": "Updating"
+    }
+  },
+  "ProductCard": {
+    "addToBag": "Add to bag",
+    "quickView": "Quick view",
+    "status": {
+      "limitedEdition": "limited edition"
+    }
+  },
+  "SectionSliderLargeProduct": {
+    "defaultHeading": "Chosen by experts",
+    "moreItems": "More items",
+    "showMeMore": "Show me more"
+  },
+  "CollectionPage": {
+    "meta": {
+      "fallbackTitle": "Collection",
+      "description": "Discover our handcrafted soaps, made by hand with high-quality natural ingredients. Gentle, moisturizing, and delicately scented, they provide care suitable for all skin types."
+    },
+    "defaultDescription": "Discover our handcrafted soaps, made by hand with high-quality natural ingredients. Gentle, moisturizing, and delicately scented, they provide care suitable for all skin types.",
+    "chosenByExperts": "Chosen by experts"
+  },
+  "AllCollectionsPage": {
+    "meta": {
+      "title": "Blissdor Collection",
+      "description": "Discover our handcrafted soaps, made by hand with high-quality natural ingredients. Gentle, moisturizing, and delicately scented, they provide care suitable for all skin types."
+    },
+    "heading": "Explore our handcrafted soaps",
+    "description": "Discover our handcrafted soaps, made by hand with high-quality natural ingredients. Gentle, moisturizing, and delicately scented, they provide care suitable for all skin types."
+  },
+  "ProductPage": {
+    "meta": {
+      "fallbackTitle": "Product detail",
+      "fallbackDescription": "Product detail page"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "fallbackCollection": "Collection"
+    },
+    "reviews": "{count, plural, =1 {# review} other {# reviews}}",
+    "status": {
+      "limitedEdition": "limited edition"
+    },
+    "options": {
+      "size": "Size"
+    },
+    "actions": {
+      "orderWhatsapp": "Order via WhatsApp",
+      "whatsappMessage": "Hello, I would like to order: {title}",
+      "addToCart": "Add to cart"
+    },
+    "detailsHeading": "Product Details",
+    "relatedHeading": "Customers also purchased",
+    "AccordionInfo": {
+      "description": {
+        "title": "Description",
+        "fallback": ""
+      },
+      "ingredients": {
+        "title": "Ingredients",
+        "separator": " - ",
+        "fallback": ""
+      },
+      "howToUse": {
+        "title": "How to use",
+        "content": "Wet your skin, lather the soap, gently massage, then rinse thoroughly. Pat dry and moisturize. 🤍"
+      }
+    }
+  },
+  "ProductQuickView": {
+    "status": {
+      "newIn": "New in",
+      "discount50": "50% Discount",
+      "soldOut": "Sold Out",
+      "limitedEdition": "limited edition"
+    },
+    "reviews": "{count, plural, =1 {# review} other {# reviews}}",
+    "options": {
+      "size": "Size"
+    },
+    "actions": {
+      "addToCart": "Add to cart",
+      "orderWhatsapp": "Order via WhatsApp",
+      "whatsappMessage": "Hello, I would like to order: {title}"
+    },
+    "footerLink": "or <link>Go to product detail page <arrow>→</arrow></link>"
+  },
+  "ProductPolicy": {
+    "features": {
+      "freeShipping": {
+        "name": "Free shipping",
+        "desc": "On orders over 300 MAD."
+      },
+      "return": {
+        "name": "Return",
+        "desc": "For hygiene reasons, we can't accept returns."
+      },
+      "nationwideDelivery": {
+        "name": "Nationwide Delivery",
+        "desc": "Fast delivery nationwide."
+      },
+      "craftedByHand": {
+        "name": "Crafted by Hand",
+        "desc": "Made with 100% Natural Ingredients."
+      }
+    }
+  },
+  "AccountPage": {
+    "AccountTabs": {
+      "settings": "Settings",
+      "wishlists": "Wishlists",
+      "ordersHistory": "Orders history",
+      "changePassword": "Change password"
+    },
+    "title": "Account",
+    "heading": "Account information",
+    "toast": {
+      "updateSuccess": "Account updated successfully"
+    },
+    "avatar": {
+      "changeImage": "Change Image"
+    },
+    "fields": {
+      "fullName": {
+        "label": "Full name"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "address": {
+        "label": "Address",
+        "placeholder": "Enter your address"
+      },
+      "gender": {
+        "label": "Gender",
+        "options": {
+          "male": "Male",
+          "female": "Female",
+          "notSet": "Not set"
+        }
+      },
+      "phone": {
+        "label": "Phone number",
+        "placeholder": "06 33 888 232"
+      }
+    },
+    "submit": {
+      "default": "Update account",
+      "updating": "Updating"
+    }
+  },
+  "AccountWishlistsPage": {
+    "meta": {
+      "title": "My Wishlists | Blissdor",
+      "description": "View and manage your saved Blissdor skincare favorites."
+    },
+    "heading": "Wishlists",
+    "subtitle": "Check out your wishlists. You can add or remove items from your wishlists.",
+    "empty": {
+      "title": "Your wishlist is empty",
+      "description": "Save your favorite products here to easily find them later."
+    }
+  },
+  "AccountOrdersPage": {
+    "meta": {
+      "title": "Order History | Blissdor",
+      "description": "Check the status of your recent orders, manage returns, and view past purchases."
+    },
+    "heading": "Order history",
+    "subtitle": "Check the status of recent orders, manage returns, and discover similar products.",
+    "empty": {
+      "title": "No orders yet",
+      "description": "Looks like you haven’t made your first order yet."
+    }
+  },
+  "CheckoutPage": {
+    "meta": {
+      "title": "Checkout | Blissdor",
+      "description": "Complete your purchase and enjoy a seamless checkout experience with Blissdor."
+    },
+    "title": "Checkout",
+    "summary": {
+      "title": "Order summary",
+      "subtotal": "Subtotal",
+      "shippingEstimate": "Shipping estimate",
+      "taxEstimate": "Tax estimate",
+      "orderTotal": "Order total",
+      "confirmOrder": "Confirm order",
+      "infoNote": "Learn more <taxes>Taxes</taxes> and <shipping>Shipping</shipping> information"
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "continueShopping": "Continue Shopping"
+    },
+    "information": {
+      "loading": "Loading...",
+      "change": "Change",
+      "cancel": "Cancel",
+      "contact": {
+        "tabTitle": "Contact information",
+        "heading": "Contact information",
+        "phoneLabel": "Your phone number",
+        "emailLabel": "Email address",
+        "newsletterLabel": "Email me news and offers",
+        "saveAndContinue": "Save and go to Shipping address"
+      },
+      "shipping": {
+        "tabTitle": "Shipping address",
+        "addressLabel": "Address",
+        "addressTypeLegend": "Address type",
+        "addressTypeAriaLabel": "Address type",
+        "homeOption": "Home <hours>(All Day Delivery)</hours>",
+        "officeOption": "Office <hours>(Delivery <window>9 AM - 5 PM</window>)</hours>",
+        "nextToPayment": "Next to payment method"
+      },
+      "payment": {
+        "tabTitle": "Payment method",
+        "ariaLabel": "Payment method",
+        "cod": {
+          "label": "Cash on delivery",
+          "description": "Pay securely when your order arrives. Please have the exact amount ready for the delivery driver. Your order will be processed once payment is received."
+        },
+        "card": {
+          "label": "Debit / Credit Card (Soon)",
+          "cardNumberLabel": "Card number",
+          "nameOnCardLabel": "Name on Card",
+          "expirationLabel": "Expiration date (MM/YY)",
+          "expirationPlaceholder": "MM/YY",
+          "cvcLabel": "CVC",
+          "cvcPlaceholder": "CVC"
+        },
+        "bank": {
+          "label": "Internet banking",
+          "transferNote": "Your order will be delivered to you after you transfer to",
+          "customer": "Customer",
+          "bankName": "Bank name",
+          "accountNumber": "Account number",
+          "sortCode": "Sort code",
+          "iban": "IBAN",
+          "bic": "BIC"
+        },
+        "wallet": {
+          "label": "Google / Apple Wallet (Soon)"
+        },
+        "confirmOrder": "Confirm order",
+        "backToShipping": "Back to shipping address"
+      }
+    },
+    "productLine": {
+      "quantity": "Quantity",
+      "remove": "Remove"
+    }
+  },
+  "CartPage": {
+    "meta": {
+      "title": "Shopping Cart | Blissdor",
+      "description": "View your shopping cart and proceed to checkout for a seamless shopping experience with Blissdor."
+    },
+    "title": "Shopping Cart",
+    "loading": "Loading cart...",
+    "failed": "Failed to load cart. Please try again.",
+    "item": {
+      "inStock": "In Stock",
+      "remove": "Remove",
+      "quantityAriaLabel": "Product quantity"
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "description": "Looks like you haven't added anything to your cart yet.",
+      "continueShopping": "Continue Shopping"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "subtotal": "Subtotal",
+      "shippingEstimate": "Shipping estimate",
+      "taxEstimate": "Tax estimate",
+      "orderTotal": "Order total",
+      "checkout": "Checkout",
+      "infoNote": "Learn more <taxes>Taxes</taxes> and <shipping>Shipping</shipping> information"
+    }
+  },
+  "CollectionCard3": {
+    "actions": {
+      "shopNow": "Shop Now"
+    }
+  },
+  "Auth": {
+    "login": {
+      "meta": {
+        "title": "Login | Blissdor",
+        "description": "Login to start new experience of shopping with blissdor"
+      },
+      "title": "Login",
+      "signingIn": "Signing In ...",
+      "newUser": "New user?",
+      "createAnAccount": "Create an account",
+      "validation": {
+        "invalidEmail": "Invalid email address",
+        "passwordRequired": "Password is required"
+      }
+    },
+    "signUp": {
+      "meta": {
+        "title": "Sign up | Blissdor",
+        "description": "Sign up to start new experience of shopping with blissdor"
+      },
+      "title": "Sign Up",
+      "SigningUp": "Signing up...",
+      "continue": "Continue",
+      "alreadyHaveAcc": "Already have an account ?",
+      "signIn": "Sign in"
+    },
+    "form": {
+      "google": "Google",
+      "or": "OR",
+      "password": "Password",
+      "email": "Email",
+      "forgetPassword": "Forget Password ?",
+      "name": "Name",
+      "confirmPassword": "Confirm Password",
+      "continue": "Continue"
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "subtitle": "Enter your new password below",
+      "fields": {
+        "newPassword": {
+          "label": "New password",
+          "placeholder": "Enter your new password"
+        },
+        "confirmPassword": {
+          "label": "Confirm password",
+          "placeholder": "Confirm your new password"
+        }
+      },
+      "submitButton": "Reset password",
+      "submittingButton": "Resetting...",
+      "toast": {
+        "passwordMismatch": "Passwords do not match",
+        "invalidToken": "Invalid or expired reset link",
+        "errorDefault": "Could not reset password",
+        "success": "Password reset successfully",
+        "unexpectedError": "Something went wrong. Please try again."
+      }
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "subtitle": "Enter your email address to reset your password",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "example@example.com",
+      "submitButton": "Continue",
+      "submittingButton": "Sending",
+      "toast": {
+        "success": "If an account exists with this email, you will receive a password reset link.",
+        "errorDefault": "Something went wrong.",
+        "unexpectedError": "Something went wrong. Please try again."
+      },
+      "footer": "Go back for <signIn>Sign in</signIn> / <signUp>Sign up</signUp>"
+    }
+  },
+  "HeroSlider": {
+    "slides": {
+      "slide1": {
+        "subHeading": "Natural beauty. Timeless care.",
+        "heading": "Handcrafted Natural Soaps, Inspired by Nature",
+        "btnText": "Explore Our Collection"
+      },
+      "slide2": {
+        "subHeading": "Natural beauty. Timeless care.",
+        "heading": "Handcrafted Natural Soaps, Inspired by Nature",
+        "btnText": "Explore Our Collection"
+      }
+    }
+  },
+  "HowItWorks": {
+    "steps": {
+      "discover": {
+        "title": "Discover Your Favorites",
+        "description": "Explore our collection of handmade soaps and find the perfect match for your skincare ritual."
+      },
+      "choose": {
+        "title": "Choose Your Soap",
+        "description": "Select your favorite products and add a little natural care to your basket."
+      },
+      "prepared": {
+        "title": "Prepared with Care",
+        "description": "Every order is carefully packed and prepared with love, ready to make its way to you."
+      },
+      "enjoy": {
+        "title": "Enjoy Your Ritual",
+        "description": "Unwrap your {brand} experience and enjoy a moment of natural care, made in Morocco."
+      }
+    }
+  },
+  "Socials": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "followOn": "Follow us on {platform}"
+  },
+  "Navbar": {
+    "home": "Home",
+    "language": {
+      "label": "Language",
+      "arabic": {
+        "label": "Arabic",
+        "description": "Morocco"
+      },
+      "french": {
+        "label": "French",
+        "description": "France"
+      },
+      "english": {
+        "label": "English",
+        "description": "United States"
+      }
+    },
+    "currency": {
+      "label": "Currency",
+      "MAD": {
+        "label": "MAD",
+        "description": "Moroccan Dirham"
+      },
+      "USD": {
+        "label": "USD",
+        "description": "United States Dollar"
+      },
+      "EUR": {
+        "label": "EUR",
+        "description": "Euro"
+      },
+      "SAR": {
+        "label": "SAR",
+        "description": "Saudi Riyal"
+      }
+    },
+    "collections": {
+      "label": "Collections",
+      "items": {
+        "handmadeSoap": {
+          "label": "Handmade Soap",
+          "description": "New products"
+        },
+        "beautySoaps": {
+          "label": "Beauty Soaps",
+          "description": "Targeted natural care for a radiant complexion."
+        },
+        "bathBombs": {
+          "label": "Bath Bombs",
+          "description": "Sparkling relaxation"
+        },
+        "decoratedSoap": {
+          "label": "Decorated Soap",
+          "description": "Touch of art"
+        },
+        "petrichorSoap": {
+          "label": "Petrichor Soap",
+          "description": "Luxury and nobility"
+        },
+        "accessories": {
+          "label": "Accessories",
+          "description": "Beauty & Accessories"
+        }
+      },
+      "shopCta": {
+        "title": "Go to our shop",
+        "description": "Look for what you need and love."
+      }
+    },
+    "sidebar": {
+      "brandDescription": "Discover handcrafted soaps made with care for every skin type. Treat yourself to natural ingredients, nourishing scents, and everyday luxury.",
+      "actionBtn": "Shop Now",
+      "searchPlaceholder": "Type and press enter"
+    },
+    "userMenu": {
+      "myAccount": "My Account",
+      "myOrders": "My Orders",
+      "wishlist": "Wishlist",
+      "help": "Help",
+      "logout": "Log out",
+      "login": "Login"
+    }
+  },
+  "CartSidebar": {
+    "ariaLabel": "Shopping cart",
+    "title": "Shopping Cart",
+    "subtotal": "Subtotal",
+    "shippingNote": "Shipping and taxes calculated at checkout.",
+    "orderSummary": "Order Summary",
+    "or": "or",
+    "actions": {
+      "viewCart": "View Cart",
+      "checkout": "Checkout",
+      "continueShopping": "Continue Shopping"
+    },
+    "empty": {
+      "message": "Your cart is empty."
+    },
+    "unauthenticated": {
+      "message": "Please log in to see your cart.",
+      "loginButton": "Log in"
+    },
+    "cartProduct": {
+      "quantity": "Quantity",
+      "remove": "Remove"
+    }
+  },
+  "Home": {
+    "meta": {
+      "title": "Handmade Natural Soaps & Artisan Skincare | Blissdor",
+      "description": "Blissdor creates handmade natural soaps crafted with premium botanical oils and nourishing ingredients. Discover artisan skincare for healthy, radiant, and beautiful skin."
+    },
+
+    "sections": {
+      "collections": {
+        "heading": "New Collection Of",
+        "headingDim": "Organic Soap"
+      },
+      "newArrivals": {
+        "heading": "New Arrivals",
+        "headingDim": ""
+      },
+      "ourBestsellers": {
+        "heading": "Our Bestsellers",
+        "headingDim": ""
+      },
+      "featuredThisWeek": {
+        "heading": "Featured This Week",
+        "headingDim": ""
+      },
+      "testimonials": {
+        "heading": "What Our Customers Are Saying",
+        "headingDim": "Let's see what people think of Blissdor"
+      }
+    }
   },
   "SuccessOrder": {
     "title": "Thank you for your order!",

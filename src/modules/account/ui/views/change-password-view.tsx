@@ -1,16 +1,18 @@
 'use client'
-import { authClient } from '@/lib/auth-client'
-import { useState } from 'react'
 
+import { authClient } from '@/lib/auth-client'
 import ButtonPrimary from '@/shared/Button/ButtonPrimary'
 import { Field, FieldGroup, Fieldset, Label } from '@/shared/fieldset'
 import { Input } from '@/shared/input'
 import { Loader } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Form from 'next/form'
-import { useTransition } from 'react'
+import { useState, useTransition } from 'react'
 import toast from 'react-hot-toast'
 
 const ChangePasswordView = () => {
+  const t = useTranslations('ChangePasswordPage')
+
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [isPending, startTransition] = useTransition()
@@ -24,40 +26,43 @@ const ChangePasswordView = () => {
     const confirmPassword = formData.get('confirmPassword')
 
     if (typeof currentPassword !== 'string' || typeof newPassword !== 'string' || typeof confirmPassword !== 'string') {
-      setError('Please fill in all fields.')
+      setError(t('validation.fillAllFields'))
       return
     }
 
     if (newPassword !== confirmPassword) {
-      setError('New passwords do not match.')
+      setError(t('validation.passwordMismatch'))
       return
     }
 
     if (newPassword.length < 8) {
-      setError('Password must be at least 8 characters.')
+      setError(t('validation.passwordMinLength'))
       return
     }
 
     if (currentPassword === newPassword) {
-      setError('Your new password must be different from your current password.')
+      setError(t('validation.samePassword'))
       return
     }
 
     startTransition(async () => {
       try {
-        const { error } = await authClient.changePassword({
+        const { error: changeError } = await authClient.changePassword({
           currentPassword,
           newPassword,
           revokeOtherSessions: true,
         })
 
-        if (error) {
-          toast.error(error.message || 'Unable to update your password.')
+        if (changeError) {
+          toast.error(changeError.message || t('toast.updateFailed'))
           return
         }
-        toast.success('Your password has been updated successfully.')
+
+        const successMsg = t('toast.updateSuccess')
+        setSuccess(successMsg)
+        toast.success(successMsg)
       } catch {
-        toast.error('Something went wrong. Please try again.')
+        toast.error(t('toast.unexpectedError'))
       }
     })
   }
@@ -66,25 +71,25 @@ const ChangePasswordView = () => {
     <div className="flex flex-col gap-y-10 sm:gap-y-12">
       {/* HEADING */}
       <div>
-        <h1 className="text-2xl font-semibold">Update your password</h1>
-        <p className="mt-4 text-neutral-500 dark:text-neutral-400">Update your password to keep your account secure.</p>
+        <h1 className="text-2xl font-semibold">{t('heading')}</h1>
+        <p className="mt-4 text-neutral-500 dark:text-neutral-400">{t('subtitle')}</p>
       </div>
 
       <Form action={handleSubmit}>
         <Fieldset>
           <FieldGroup className="max-w-xl">
             <Field>
-              <Label>Current password</Label>
+              <Label>{t('fields.currentPassword')}</Label>
               <Input type="password" name="currentPassword" autoComplete="current-password" required />
             </Field>
 
             <Field>
-              <Label>New password</Label>
+              <Label>{t('fields.newPassword')}</Label>
               <Input type="password" name="newPassword" autoComplete="new-password" minLength={8} required />
             </Field>
 
             <Field>
-              <Label>Confirm password</Label>
+              <Label>{t('fields.confirmPassword')}</Label>
               <Input type="password" name="confirmPassword" autoComplete="new-password" minLength={8} required />
             </Field>
 
@@ -104,10 +109,11 @@ const ChangePasswordView = () => {
               <ButtonPrimary className="cursor-pointer" type="submit" disabled={isPending}>
                 {isPending ? (
                   <>
-                    Updating <Loader className="size-4 animate-spin" />
+                    <span>{t('submit.updating')}</span>
+                    <Loader className="ms-2 size-4 animate-spin" />
                   </>
                 ) : (
-                  'Update password'
+                  t('submit.default')
                 )}
               </ButtonPrimary>
             </div>

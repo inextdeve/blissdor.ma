@@ -3,50 +3,49 @@
 import { Link } from '@/components/Link'
 import { useTRPC } from '@/trpc/client'
 import { useQuery } from '@tanstack/react-query'
+import { useLocale, useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 
-const pages: {
-  name: string
-  link: string
-}[] = [
+const pages = [
   {
-    name: 'Settings',
+    key: 'settings',
     link: '/account',
   },
   {
-    name: 'Wishlists',
+    key: 'wishlists',
     link: '/account-wishlists',
   },
   {
-    name: 'Orders history',
+    key: 'ordersHistory',
     link: '/orders',
   },
   {
-    name: 'Change password',
+    key: 'changePassword',
     link: '/account-password',
   },
-  {
-    name: 'Billing',
-    link: '/account-billing',
-  },
-]
+] as const
 
 const PageTab = () => {
+  const t = useTranslations('AccountPage.AccountTabs')
+  const locale = useLocale()
   const pathname = usePathname()
 
   const trpc = useTRPC()
-  
-  const {data: sessionProvider} = useQuery(trpc.account.getSessionProvider.queryOptions())
+  const { data: sessionProvider } = useQuery(trpc.account.getSessionProvider.queryOptions())
 
   const isOauth = sessionProvider?.provider !== 'credential'
+
+  // Strip the active locale prefix (e.g., /fr/account -> /account) so active tab matching works reliably
+  const normalizedPathname = pathname.startsWith(`/${locale}`) ? pathname.slice(`/${locale}`.length) || '/' : pathname
 
   return (
     <div>
       <div className="hidden-scrollbar flex gap-x-8 overflow-x-auto md:gap-x-14">
         {pages.map((item) => {
-          if (item.link === "/account-password" && isOauth) return null
-          let isActive = pathname === item.link
-          if (item.link === '/orders' && pathname.includes('/orders/')) {
+          if (item.link === '/account-password' && isOauth) return null
+
+          let isActive = normalizedPathname === item.link
+          if (item.link === '/orders' && normalizedPathname.includes('/orders/')) {
             isActive = true
           }
 
@@ -60,7 +59,7 @@ const PageTab = () => {
                   : 'border-transparent text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100'
               }`}
             >
-              {item.name}
+              {t(item.key)}
             </Link>
           )
         })}

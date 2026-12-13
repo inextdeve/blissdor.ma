@@ -1,6 +1,8 @@
 'use client'
 
 import Prices from '@/components/Prices'
+import { authClient } from '@/lib/auth-client'
+import { LoginDialog } from '@/modules/auth/ui/components/login-dialog'
 import { Link } from '@/shared/link'
 import { useTRPC } from '@/trpc/client'
 import { Transition } from '@headlessui/react'
@@ -88,10 +90,15 @@ const AddToCardButton = ({
   title,
   as,
   productId,
+  handle,
+  variantId,
   ...props
 }: AddToCardButtonProps) => {
   const trpc = useTRPC()
   const queryClient = useQueryClient()
+  const { data: session } = authClient.useSession()
+
+  const [open, setOpen] = React.useState(false)
 
   const notifyAddTocart = () => {
     toast.custom(
@@ -113,6 +120,7 @@ const AddToCardButton = ({
   const addToCart = useMutation(
     trpc.cart.addItem.mutationOptions({
       onSuccess: async (data) => {
+        console.log('addToCart data', data)
         await queryClient.invalidateQueries(trpc.cart.get.queryOptions())
         notifyAddTocart()
       },
@@ -125,13 +133,30 @@ const AddToCardButton = ({
   const Component = as || 'button'
 
   const onAddToCart = () => {
-    addToCart.mutate({ name: title, productId, quantity, size, color, price, image: { src: imageUrl, alt: title } })
+    if (!session) {
+      setOpen(true)
+      return
+    }
+    addToCart.mutate({
+      name: title,
+      product_handle: handle,
+      product_id: productId,
+      quantity,
+      size,
+      color,
+      price,
+      image: { src: imageUrl, alt: title },
+      variant_id: variantId,
+    })
   }
 
   return (
-    <Component className={className} onClick={onAddToCart} {...props}>
-      {children}
-    </Component>
+    <>
+      <LoginDialog open={open} setOpen={setOpen} />
+      <Component className={className} onClick={onAddToCart} {...props}>
+        {children}
+      </Component>
+    </>
   )
 }
 

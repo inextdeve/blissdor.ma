@@ -1,10 +1,705 @@
 {
-  "Home": {
-    "title": "Bienvenue",
-    "description": "Ceci est mon site."
+  "Global": {
+    "showAllPhotos": "Afficher toutes les photos",
+    "currency": "DH",
+    "next": "Suivant",
+    "previous": "Précédent"
+  },
+  "ChangePasswordPage": {
+    "heading": "Modifier votre mot de passe",
+    "subtitle": "Modifiez votre mot de passe pour sécuriser votre compte.",
+    "fields": {
+      "currentPassword": "Mot de passe actuel",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Confirmer le mot de passe"
+    },
+    "validation": {
+      "fillAllFields": "Veuillez remplir tous les champs.",
+      "passwordMismatch": "Les nouveaux mots de passe ne correspondent pas.",
+      "passwordMinLength": "Le mot de passe doit contenir au moins 8 caractères.",
+      "samePassword": "Votre nouveau mot de passe doit être différent de votre mot de passe actuel."
+    },
+    "toast": {
+      "updateFailed": "Impossible de modifier votre mot de passe.",
+      "updateSuccess": "Votre mot de passe a été modifié avec succès.",
+      "unexpectedError": "Une erreur s’est produite. Veuillez réessayer."
+    },
+    "submit": {
+      "default": "Modifier le mot de passe",
+      "updating": "Modification en cours"
+    }
+  },
+  "ProductCard": {
+    "addToBag": "Ajouter au panier",
+    "quickView": "Aperçu rapide",
+    "status": {
+      "limitedEdition": "édition limitée"
+    }
+  },
+  "SectionSliderLargeProduct": {
+    "defaultHeading": "Choisis par des experts",
+    "moreItems": "Plus d’articles",
+    "showMeMore": "Voir plus"
+  },
+  "CollectionPage": {
+    "meta": {
+      "fallbackTitle": "Collection",
+      "description": "Découvrez nos savons artisanaux, faits main avec des ingrédients naturels de haute qualité. Doux, hydratants et délicatement parfumés, ils offrent des soins adaptés à tous les types de peau."
+    },
+    "defaultDescription": "Découvrez nos savons artisanaux, faits main avec des ingrédients naturels de haute qualité. Doux, hydratants et délicatement parfumés, ils offrent des soins adaptés à tous les types de peau.",
+    "chosenByExperts": "Choisis par des experts"
+  },
+  "AllCollectionsPage": {
+    "meta": {
+      "title": "Collection Blissdor",
+      "description": "Découvrez nos savons artisanaux, faits main avec des ingrédients naturels de haute qualité. Doux, hydratants et délicatement parfumés, ils offrent des soins adaptés à tous les types de peau."
+    },
+    "heading": "Explorez nos savons artisanaux",
+    "description": "Découvrez nos savons artisanaux, faits main avec des ingrédients naturels de haute qualité. Doux, hydratants et délicatement parfumés, ils offrent des soins adaptés à tous les types de peau."
+  },
+  "ProductPage": {
+    "meta": {
+      "fallbackTitle": "Détail du produit",
+      "fallbackDescription": "Page de détail du produit"
+    },
+    "breadcrumbs": {
+      "home": "Accueil",
+      "fallbackCollection": "Collection"
+    },
+    "reviews": "{count, plural, =1 {# avis} other {# avis}}",
+    "status": {
+      "limitedEdition": "édition limitée"
+    },
+    "options": {
+      "size": "Taille"
+    },
+    "actions": {
+      "orderWhatsapp": "Commander via WhatsApp",
+      "whatsappMessage": "Bonjour, je souhaiterais commander : {title}",
+      "addToCart": "Ajouter au panier"
+    },
+    "detailsHeading": "Détails du produit",
+    "relatedHeading": "Les clients ont aussi acheté",
+    "AccordionInfo": {
+      "description": {
+        "title": "Description",
+        "fallback": ""
+      },
+      "ingredients": {
+        "title": "Ingrédients",
+        "separator": " - ",
+        "fallback": ""
+      },
+      "howToUse": {
+        "title": "Mode d’emploi",
+        "content": "Mouillez votre peau, faites mousser le savon, massez délicatement, puis rincez abondamment. Séchez en tapotant et hydratez. 🤍"
+      }
+    }
+  },
+  "ProductQuickView": {
+    "status": {
+      "newIn": "Nouveau",
+      "discount50": "50 % de réduction",
+      "soldOut": "Épuisé",
+      "limitedEdition": "édition limitée"
+    },
+    "reviews": "{count, plural, =1 {# avis} other {# avis}}",
+    "options": {
+      "size": "Taille"
+    },
+    "actions": {
+      "addToCart": "Ajouter au panier",
+      "orderWhatsapp": "Commander via WhatsApp",
+      "whatsappMessage": "Bonjour, je souhaiterais commander : {title}"
+    },
+    "footerLink": "ou <link>Accéder à la page détaillée du produit <arrow>→</arrow></link>"
+  },
+  "ProductPolicy": {
+    "features": {
+      "freeShipping": {
+        "name": "Livraison gratuite",
+        "desc": "Pour toute commande de plus de 300 MAD."
+      },
+      "return": {
+        "name": "Retours",
+        "desc": "Pour des raisons d’hygiène, nous n’acceptons pas les retours."
+      },
+      "nationwideDelivery": {
+        "name": "Livraison dans tout le pays",
+        "desc": "Livraison rapide partout au Maroc."
+      },
+      "craftedByHand": {
+        "name": "Fait main",
+        "desc": "Fabriqué avec 100 % d’ingrédients naturels."
+      }
+    }
+  },
+  "AccountPage": {
+    "AccountTabs": {
+      "settings": "Paramètres",
+      "wishlists": "Listes de souhaits",
+      "ordersHistory": "Historique des commandes",
+      "changePassword": "Changer le mot de passe"
+    },
+    "title": "Compte",
+    "heading": "Informations du compte",
+    "toast": {
+      "updateSuccess": "Compte mis à jour avec succès"
+    },
+    "avatar": {
+      "changeImage": "Changer l’image"
+    },
+    "fields": {
+      "fullName": {
+        "label": "Nom complet"
+      },
+      "email": {
+        "label": "E-mail"
+      },
+      "address": {
+        "label": "Adresse",
+        "placeholder": "Saisissez votre adresse"
+      },
+      "gender": {
+        "label": "Genre",
+        "options": {
+          "male": "Homme",
+          "female": "Femme",
+          "notSet": "Non renseigné"
+        }
+      },
+      "phone": {
+        "label": "Numéro de téléphone",
+        "placeholder": "06 33 888 232"
+      }
+    },
+    "submit": {
+      "default": "Mettre à jour le compte",
+      "updating": "Mise à jour en cours"
+    }
+  },
+  "AccountWishlistsPage": {
+    "meta": {
+      "title": "Mes listes de souhaits | Blissdor",
+      "description": "Consultez et gérez vos produits de soin Blissdor favoris."
+    },
+    "heading": "Listes de souhaits",
+    "subtitle": "Consultez vos listes de souhaits. Vous pouvez y ajouter ou en retirer des articles.",
+    "empty": {
+      "title": "Votre liste de souhaits est vide",
+      "description": "Enregistrez ici vos produits préférés pour les retrouver facilement plus tard."
+    }
+  },
+  "AccountOrdersPage": {
+    "meta": {
+      "title": "Historique des commandes | Blissdor",
+      "description": "Suivez le statut de vos commandes récentes, gérez vos retours et consultez vos achats passés."
+    },
+    "heading": "Historique des commandes",
+    "subtitle": "Suivez le statut de vos commandes récentes, gérez vos retours et découvrez des produits similaires.",
+    "empty": {
+      "title": "Aucune commande pour le moment",
+      "description": "Il semble que vous n’ayez pas encore passé votre première commande."
+    }
+  },
+  "CheckoutPage": {
+    "meta": {
+      "title": "Paiement | Blissdor",
+      "description": "Finalisez votre achat et profitez d’un paiement simple et fluide avec Blissdor."
+    },
+    "title": "Paiement",
+    "summary": {
+      "title": "Récapitulatif de la commande",
+      "subtotal": "Sous-total",
+      "shippingEstimate": "Frais de livraison estimés",
+      "taxEstimate": "Taxes estimées",
+      "orderTotal": "Total de la commande",
+      "confirmOrder": "Confirmer la commande",
+      "infoNote": "En savoir plus sur les <taxes>taxes</taxes> et la <shipping>livraison</shipping>"
+    },
+    "empty": {
+      "title": "Votre panier est vide",
+      "continueShopping": "Continuer vos achats"
+    },
+    "information": {
+      "loading": "Chargement...",
+      "change": "Modifier",
+      "cancel": "Annuler",
+      "contact": {
+        "tabTitle": "Coordonnées",
+        "heading": "Coordonnées",
+        "phoneLabel": "Votre numéro de téléphone",
+        "emailLabel": "Adresse e-mail",
+        "newsletterLabel": "Recevoir les actualités et offres par e-mail",
+        "saveAndContinue": "Enregistrer et passer à l’adresse de livraison"
+      },
+      "shipping": {
+        "tabTitle": "Adresse de livraison",
+        "addressLabel": "Adresse",
+        "addressTypeLegend": "Type d’adresse",
+        "addressTypeAriaLabel": "Type d’adresse",
+        "homeOption": "Domicile <hours>(Livraison toute la journée)</hours>",
+        "officeOption": "Bureau <hours>(Livraison <window>9 h - 17 h</window>)</hours>",
+        "nextToPayment": "Passer au mode de paiement"
+      },
+      "payment": {
+        "tabTitle": "Mode de paiement",
+        "ariaLabel": "Mode de paiement",
+        "cod": {
+          "label": "Paiement à la livraison",
+          "description": "Payez en toute sécurité à la réception de votre commande. Veuillez prévoir le montant exact pour le livreur. Votre commande sera traitée dès réception du paiement."
+        },
+        "card": {
+          "label": "Carte de débit / crédit (Bientôt)",
+          "cardNumberLabel": "Numéro de carte",
+          "nameOnCardLabel": "Nom sur la carte",
+          "expirationLabel": "Date d’expiration (MM/AA)",
+          "expirationPlaceholder": "MM/AA",
+          "cvcLabel": "CVC",
+          "cvcPlaceholder": "CVC"
+        },
+        "bank": {
+          "label": "Virement bancaire",
+          "transferNote": "Votre commande vous sera livrée après votre virement vers",
+          "customer": "Client",
+          "bankName": "Nom de la banque",
+          "accountNumber": "Numéro de compte",
+          "sortCode": "Code guichet",
+          "iban": "IBAN",
+          "bic": "BIC"
+        },
+        "wallet": {
+          "label": "Google / Apple Wallet (Bientôt)"
+        },
+        "confirmOrder": "Confirmer la commande",
+        "backToShipping": "Retour à l’adresse de livraison"
+      }
+    },
+    "productLine": {
+      "quantity": "Quantité",
+      "remove": "Supprimer"
+    }
+  },
+  "CartPage": {
+    "meta": {
+      "title": "Panier | Blissdor",
+      "description": "Consultez votre panier et passez au paiement pour une expérience d’achat fluide avec Blissdor."
+    },
+    "title": "Panier",
+    "loading": "Chargement du panier...",
+    "failed": "Impossible de charger le panier. Veuillez réessayer.",
+    "item": {
+      "inStock": "En stock",
+      "remove": "Supprimer",
+      "quantityAriaLabel": "Quantité du produit"
+    },
+    "empty": {
+      "title": "Votre panier est vide",
+      "description": "Il semble que vous n’ayez encore rien ajouté à votre panier.",
+      "continueShopping": "Continuer vos achats"
+    },
+    "summary": {
+      "title": "Récapitulatif de la commande",
+      "subtotal": "Sous-total",
+      "shippingEstimate": "Frais de livraison estimés",
+      "taxEstimate": "Taxes estimées",
+      "orderTotal": "Total de la commande",
+      "checkout": "Passer au paiement",
+      "infoNote": "En savoir plus sur les <taxes>taxes</taxes> et la <shipping>livraison</shipping>"
+    }
+  },
+  "CollectionCard3": {
+    "actions": {
+      "shopNow": "Acheter maintenant"
+    }
+  },
+  "Auth": {
+    "login": {
+      "meta": {
+        "title": "Connexion | Blissdor",
+        "description": "Connectez-vous pour découvrir une nouvelle expérience d’achat avec Blissdor"
+      },
+      "title": "Connexion",
+      "signingIn": "Connexion en cours ...",
+      "newUser": "Nouveau client ?",
+      "createAnAccount": "Créer un compte",
+      "validation": {
+        "invalidEmail": "Adresse e-mail invalide",
+        "passwordRequired": "Le mot de passe est requis"
+      }
+    },
+    "signUp": {
+      "meta": {
+        "title": "Inscription | Blissdor",
+        "description": "Inscrivez-vous pour découvrir une nouvelle expérience d’achat avec Blissdor"
+      },
+      "title": "Inscription",
+      "SigningUp": "Inscription en cours...",
+      "continue": "Continuer",
+      "alreadyHaveAcc": "Vous avez déjà un compte ?",
+      "signIn": "Se connecter"
+    },
+    "form": {
+      "google": "Google",
+      "or": "OU",
+      "password": "Mot de passe",
+      "email": "E-mail",
+      "forgetPassword": "Mot de passe oublié ?",
+      "name": "Nom",
+      "confirmPassword": "Confirmer le mot de passe",
+      "continue": "Continuer"
+    },
+    "resetPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Saisissez votre nouveau mot de passe ci-dessous",
+      "fields": {
+        "newPassword": {
+          "label": "Nouveau mot de passe",
+          "placeholder": "Saisissez votre nouveau mot de passe"
+        },
+        "confirmPassword": {
+          "label": "Confirmer le mot de passe",
+          "placeholder": "Confirmez votre nouveau mot de passe"
+        }
+      },
+      "submitButton": "Réinitialiser le mot de passe",
+      "submittingButton": "Réinitialisation...",
+      "toast": {
+        "passwordMismatch": "Les mots de passe ne correspondent pas",
+        "invalidToken": "Lien de réinitialisation invalide ou expiré",
+        "errorDefault": "Impossible de réinitialiser le mot de passe",
+        "success": "Mot de passe réinitialisé avec succès",
+        "unexpectedError": "Une erreur s’est produite. Veuillez réessayer."
+      }
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Saisissez votre adresse e-mail pour réinitialiser votre mot de passe",
+      "emailLabel": "Adresse e-mail",
+      "emailPlaceholder": "exemple@exemple.com",
+      "submitButton": "Continuer",
+      "submittingButton": "Envoi en cours",
+      "toast": {
+        "success": "Si un compte existe avec cette adresse e-mail, vous recevrez un lien de réinitialisation du mot de passe.",
+        "errorDefault": "Une erreur s’est produite.",
+        "unexpectedError": "Une erreur s’est produite. Veuillez réessayer."
+      },
+      "footer": "Retour pour <signIn>vous connecter</signIn> / <signUp>vous inscrire</signUp>"
+    }
+  },
+  "HeroSlider": {
+    "slides": {
+      "slide1": {
+        "subHeading": "Beauté naturelle. Soins intemporels.",
+        "heading": "Savons naturels artisanaux, inspirés par la nature",
+        "btnText": "Découvrir notre collection"
+      },
+      "slide2": {
+        "subHeading": "Beauté naturelle. Soins intemporels.",
+        "heading": "Savons naturels artisanaux, inspirés par la nature",
+        "btnText": "Découvrir notre collection"
+      }
+    }
+  },
+  "HowItWorks": {
+    "steps": {
+      "discover": {
+        "title": "Découvrez vos favoris",
+        "description": "Explorez notre collection de savons faits main et trouvez celui qui convient parfaitement à votre rituel de soin."
+      },
+      "choose": {
+        "title": "Choisissez votre savon",
+        "description": "Sélectionnez vos produits préférés et ajoutez une touche de soin naturel à votre panier."
+      },
+      "prepared": {
+        "title": "Préparé avec soin",
+        "description": "Chaque commande est soigneusement emballée et préparée avec amour, prête à vous être expédiée."
+      },
+      "enjoy": {
+        "title": "Savourez votre rituel",
+        "description": "Déballez votre expérience {brand} et profitez d’un moment de soin naturel, fabriqué au Maroc."
+      }
+    }
+  },
+  "Socials": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "followOn": "Suivez-nous sur {platform}"
   },
   "Navbar": {
-    "about": "À propos",
-    "contact": "Contact"
+    "home": "Accueil",
+    "language": {
+      "label": "Langue",
+      "arabic": {
+        "label": "Arabe",
+        "description": "Maroc"
+      },
+      "french": {
+        "label": "Français",
+        "description": "France"
+      },
+      "english": {
+        "label": "Anglais",
+        "description": "États-Unis"
+      }
+    },
+    "currency": {
+      "label": "Devise",
+      "MAD": {
+        "label": "MAD",
+        "description": "Dirham marocain"
+      },
+      "USD": {
+        "label": "USD",
+        "description": "Dollar américain"
+      },
+      "EUR": {
+        "label": "EUR",
+        "description": "Euro"
+      },
+      "SAR": {
+        "label": "SAR",
+        "description": "Riyal saoudien"
+      }
+    },
+    "collections": {
+      "label": "Collections",
+      "items": {
+        "handmadeSoap": {
+          "label": "Savon fait main",
+          "description": "Nouveaux produits"
+        },
+        "beautySoaps": {
+          "label": "Savons de beauté",
+          "description": "Des soins naturels ciblés pour un teint éclatant."
+        },
+        "bathBombs": {
+          "label": "Bombes de bain",
+          "description": "Détente pétillante"
+        },
+        "decoratedSoap": {
+          "label": "Savon décoré",
+          "description": "Une touche d’art"
+        },
+        "petrichorSoap": {
+          "label": "Savon Petrichor",
+          "description": "Luxe et noblesse"
+        },
+        "accessories": {
+          "label": "Accessoires",
+          "description": "Beauté et accessoires"
+        }
+      },
+      "shopCta": {
+        "title": "Accéder à notre boutique",
+        "description": "Trouvez ce dont vous avez besoin et ce que vous aimez."
+      }
+    },
+    "sidebar": {
+      "brandDescription": "Découvrez des savons artisanaux conçus avec soin pour tous les types de peau. Offrez-vous des ingrédients naturels, des parfums délicats et un luxe au quotidien.",
+      "actionBtn": "Acheter maintenant",
+      "searchPlaceholder": "Saisissez puis appuyez sur Entrée"
+    },
+    "userMenu": {
+      "myAccount": "Mon compte",
+      "myOrders": "Mes commandes",
+      "wishlist": "Liste de souhaits",
+      "help": "Aide",
+      "logout": "Se déconnecter",
+      "login": "Se connecter"
+    }
+  },
+  "CartSidebar": {
+    "ariaLabel": "Panier",
+    "title": "Panier",
+    "subtotal": "Sous-total",
+    "shippingNote": "Les frais de livraison et les taxes sont calculés lors du paiement.",
+    "orderSummary": "Récapitulatif de la commande",
+    "or": "ou",
+    "actions": {
+      "viewCart": "Voir le panier",
+      "checkout": "Passer au paiement",
+      "continueShopping": "Continuer vos achats"
+    },
+    "empty": {
+      "message": "Votre panier est vide."
+    },
+    "unauthenticated": {
+      "message": "Veuillez vous connecter pour voir votre panier.",
+      "loginButton": "Se connecter"
+    },
+    "cartProduct": {
+      "quantity": "Quantité",
+      "remove": "Supprimer"
+    }
+  },
+  "Home": {
+    "meta": {
+      "title": "Savons naturels faits main et soins artisanaux | Blissdor",
+      "description": "Blissdor crée des savons naturels faits main avec des huiles végétales premium et des ingrédients nourrissants. Découvrez des soins artisanaux pour une peau saine, éclatante et belle."
+    },
+
+    "sections": {
+      "collections": {
+        "heading": "Nouvelle collection de",
+        "headingDim": "savons bio"
+      },
+      "newArrivals": {
+        "heading": "Nouveautés",
+        "headingDim": ""
+      },
+      "ourBestsellers": {
+        "heading": "Nos meilleures ventes",
+        "headingDim": ""
+      },
+      "featuredThisWeek": {
+        "heading": "À l’honneur cette semaine",
+        "headingDim": ""
+      },
+      "testimonials": {
+        "heading": "Ce que disent nos clients",
+        "headingDim": "Découvrez ce que les gens pensent de Blissdor"
+      }
+    }
+  },
+  "SuccessOrder": {
+    "title": "Merci pour votre commande !",
+    "subtitle": "Nous avons bien reçu votre commande et vous contacterons bientôt pour confirmer la livraison.",
+    "orderSummary": {
+      "title": "Votre commande",
+      "orderNumber": "Numéro de commande :",
+      "delivery": "Livraison",
+      "freeDelivery": "Gratuite",
+      "total": "Total"
+    },
+    "deliveryInformation": "Informations de livraison",
+    "payment": {
+      "method": "Paiement à la livraison",
+      "description": "Aucun paiement en ligne — payez à la livraison"
+    },
+    "nextSteps": {
+      "title": "Et ensuite ?",
+      "description": "Notre équipe vous appellera sous peu pour confirmer votre commande. Merci de rester disponible.",
+      "steps": {
+        "orderReceived": "Commande reçue",
+        "confirmationCall": "Appel de confirmation",
+        "shipping": "Expédition",
+        "delivered": "Livrée"
+      }
+    },
+    "support": {
+      "title": "Besoin d’aide ?",
+      "description": "Notre équipe est là pour vous aider. Contactez-nous pour toute question concernant votre commande.",
+      "whatsapp": "Contactez-nous sur WhatsApp"
+    },
+    "continueShopping": "Continuer vos achats",
+    "footer": "Merci d’avoir choisi Blissdor ❤️"
+  },
+  "SinglePageProduct": {
+    "currency": "DH",
+    "orderNow": "Commander maintenant",
+    "offer": "Commandez maintenant et bénéficiez de 50 % de réduction !",
+    "announcement": {
+      "discount": "🎉 Jusqu’à 50 % de réduction",
+      "delivery": "🚚 Livraison gratuite"
+    },
+    "features": {
+      "chemicalFree": {
+        "title": "Formule sans produits chimiques",
+        "description": "Fabriqué sans produits chimiques agressifs, pour un nettoyage doux et sûr pour votre peau."
+      },
+      "plantBased": {
+        "title": "Ingrédients d’origine végétale",
+        "description": "Fabriqué avec des ingrédients botaniques d’origine naturelle, respectueux de votre peau et de l’environnement."
+      },
+      "handcrafted": {
+        "title": "Fabriqué à la main avec soin",
+        "description": "Soigneusement fabriqué à la main en petits lots pour garantir qualité, fraîcheur et souci du détail."
+      },
+      "preservativeFree": {
+        "title": "Sans conservateurs",
+        "description": "Sans conservateurs artificiels, pour une formule simple et saine en laquelle vous pouvez avoir confiance."
+      }
+    },
+    "reviews": "Avis",
+    "before": "Avant",
+    "orderForm": {
+      "fullName": {
+        "label": "Nom complet",
+        "placeholder": "Saisissez votre nom complet"
+      },
+      "address": {
+        "label": "Adresse",
+        "placeholder": "Saisissez votre adresse"
+      },
+      "phone": {
+        "label": "Numéro de téléphone",
+        "placeholder": "Saisissez votre numéro de téléphone"
+      },
+      "deliveryOffer": "Paiement à la livraison — payez à la réception de votre commande",
+      "orderStatus": {
+        "title": "Confirmation de la commande",
+        "placingOrder": "Envoi de votre commande…"
+      },
+      "pricing": {
+        "discount": "Réduction",
+        "save": "Économisez",
+        "pack": "Pack",
+        "mostOrdered": "Le plus commandé",
+        "mostPopular": "Le plus populaire",
+        "currency": "DH"
+      }
+    }
+  },
+  "successPage": {
+    "hero": {
+      "title": "Merci pour votre commande !",
+      "description": "Nous avons bien reçu votre commande et vous contacterons sous peu pour confirmer votre livraison.",
+      "orderNumber": "Numéro de commande"
+    },
+    "order": {
+      "title": "Votre commande",
+      "subtotal": "Sous-total",
+      "delivery": "Livraison",
+      "freeDelivery": "Gratuite",
+      "total": "Total",
+      "sku": "Référence",
+      "quantity": "Qté",
+      "currency": "DH"
+    },
+    "shipping": {
+      "title": "Informations de livraison",
+      "customer": "Client",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "city": "Ville",
+      "paymentMethod": "Mode de paiement",
+      "cashOnDelivery": "Paiement à la livraison",
+      "cashOnDeliveryDescription": "Payez à la réception de votre commande.",
+      "country": "Maroc"
+    },
+    "timeline": {
+      "title": "Et ensuite ?",
+      "steps": {
+        "received": "Commande reçue",
+        "confirmation": "Appel de confirmation",
+        "shipping": "Expédition",
+        "delivered": "Livrée"
+      },
+      "message": "Notre équipe vous contactera dans les prochaines heures au numéro de téléphone que vous avez fourni afin de confirmer votre commande. Merci de garder votre téléphone à portée de main."
+    },
+    "support": {
+      "title": "Besoin d’aide ?",
+      "description": "Notre équipe d’assistance est là pour vous aider. N’hésitez pas à nous contacter si vous avez des questions concernant votre commande.",
+      "whatsapp": "Contactez-nous sur WhatsApp"
+    },
+    "actions": {
+      "continueShopping": "Continuer vos achats"
+    },
+    "footer": {
+      "thankYou": "Merci d’avoir choisi",
+      "madeWith": "Nous apprécions votre confiance ❤️"
+    }
   }
 }
