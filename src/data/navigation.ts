@@ -14,27 +14,27 @@ export async function getNavigation(): Promise<TNavigationItem[]> {
         {
           id: '1',
           href: '/collections/handmade-soap',
-          key: 'collections.items.handmadeSoap',
+          key: 'collections.items.handmadeSoap.label',
         },
         {
           id: '2',
           href: '/collections/bath-bombs',
-          key: 'collections.items.bathBombs',
+          key: 'collections.items.bathBombs.label',
         },
         {
           id: '3',
           href: '/collections/decorated-soap',
-          key: 'collections.items.decoratedSoap',
+          key: 'collections.items.decoratedSoap.label',
         },
         {
           id: '4',
           href: '/collections/petrichor-soap',
-          key: 'collections.items.petrichorSoap',
+          key: 'collections.items.petrichorSoap.label',
         },
         {
           id: '5',
           href: '/collections/accessories',
-          key: 'collections.items.accessories',
+          key: 'collections.items.accessories.label',
         },
       ],
     },

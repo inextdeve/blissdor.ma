@@ -92,7 +92,7 @@ const SidebarNavigation: React.FC<SidebarNavigationProps> = ({ data }) => {
           <HugeiconsIcon icon={Search01Icon} size={24} color="currentColor" strokeWidth={1.5} />
           <input
             type="search"
-            placeholder={t('searchPlaceholder')}
+            placeholder={t('sidebar.searchPlaceholder')}
             className="w-full border-none bg-transparent text-sm focus:ring-0 focus:outline-hidden"
           />
         </div>
